@@ -280,70 +280,6 @@ export function PillarView({ pillar }: PillarViewProps) {
         ))}
       </div>
 
-      <Card data-testid="card-pillar-bar-chart">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg font-semibold">
-            <BarChart3 className="h-4 w-4" style={{ color: "#4345AA" }} />
-            Maturity Levels by Indicator
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <ResponsiveContainer width="100%" height={Math.max(400, pillar.indicators.length * 100 + 50)}>
-            <BarChart
-              data={barData}
-              layout="vertical"
-              barCategoryGap="25%"
-              margin={{ left: 10, right: 20, bottom: 30 }}
-            >
-              <CartesianGrid
-                strokeDasharray="3 3"
-                stroke="hsl(var(--border))"
-                horizontal={false}
-              />
-              <XAxis
-                type="number"
-                domain={[0, 4]}
-                tick={{
-                  fontSize: 12,
-                  fill: "hsl(var(--muted-foreground))",
-                }}
-                tickCount={5}
-              />
-              <YAxis
-                dataKey="name"
-                type="category"
-                width={280}
-                tick={{
-                  fontSize: 13,
-                  fill: "hsl(var(--muted-foreground))",
-                  width: 260,
-                }}
-              />
-              <Tooltip content={<CustomTooltip />} />
-              <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "16px" }} formatter={(value: string) => <span style={{ color: "#222222" }}>{value}</span>} />
-              <Bar
-                dataKey="Georgia"
-                fill={COUNTRY_COLORS.Georgia}
-                radius={[0, 4, 4, 0]}
-                barSize={12}
-              />
-              <Bar
-                dataKey="Kosovo"
-                fill={COUNTRY_COLORS.Kosovo}
-                radius={[0, 4, 4, 0]}
-                barSize={12}
-              />
-              <Bar
-                dataKey="Serbia"
-                fill={COUNTRY_COLORS.Serbia}
-                radius={[0, 4, 4, 0]}
-                barSize={12}
-              />
-            </BarChart>
-          </ResponsiveContainer>
-        </CardContent>
-      </Card>
-
       <Card data-testid="card-pillar-detail-table">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg font-semibold">
@@ -406,6 +342,70 @@ export function PillarView({ pillar }: PillarViewProps) {
               </TableBody>
             </Table>
           </div>
+        </CardContent>
+      </Card>
+
+      <Card data-testid="card-pillar-bar-chart">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg font-semibold">
+            <BarChart3 className="h-4 w-4" style={{ color: "#4345AA" }} />
+            Maturity Levels by Indicator
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ResponsiveContainer width="100%" height={Math.max(400, pillar.indicators.length * 100 + 50)}>
+            <BarChart
+              data={barData}
+              layout="vertical"
+              barCategoryGap="25%"
+              margin={{ left: 10, right: 20, bottom: 30 }}
+            >
+              <CartesianGrid
+                strokeDasharray="3 3"
+                stroke="hsl(var(--border))"
+                horizontal={false}
+              />
+              <XAxis
+                type="number"
+                domain={[0, 4]}
+                tick={{
+                  fontSize: 12,
+                  fill: "hsl(var(--muted-foreground))",
+                }}
+                tickCount={5}
+              />
+              <YAxis
+                dataKey="name"
+                type="category"
+                width={280}
+                tick={{
+                  fontSize: 13,
+                  fill: "hsl(var(--muted-foreground))",
+                  width: 260,
+                }}
+              />
+              <Tooltip content={<CustomTooltip />} />
+              <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "16px" }} formatter={(value: string) => <span style={{ color: "#222222" }}>{value}</span>} />
+              <Bar
+                dataKey="Georgia"
+                fill={COUNTRY_COLORS.Georgia}
+                radius={[0, 4, 4, 0]}
+                barSize={12}
+              />
+              <Bar
+                dataKey="Kosovo"
+                fill={COUNTRY_COLORS.Kosovo}
+                radius={[0, 4, 4, 0]}
+                barSize={12}
+              />
+              <Bar
+                dataKey="Serbia"
+                fill={COUNTRY_COLORS.Serbia}
+                radius={[0, 4, 4, 0]}
+                barSize={12}
+              />
+            </BarChart>
+          </ResponsiveContainer>
         </CardContent>
       </Card>
     </div>
