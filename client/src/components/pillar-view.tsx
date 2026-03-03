@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   BarChart,
@@ -167,8 +166,6 @@ function IndicatorDetailDialog({ indicator }: { indicator: Indicator }) {
 
 
 export function PillarView({ pillar }: PillarViewProps) {
-  const [scoreMode, setScoreMode] = useState<"average" | "total">("average");
-
   const barData = pillar.indicators.map((ind) => ({
     name: ind.indicatorName,
     fullName: ind.indicatorName,
@@ -207,33 +204,6 @@ export function PillarView({ pillar }: PillarViewProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-start">
-        <div className="flex items-center rounded-lg border overflow-hidden" style={{ borderColor: "#CED3DF" }}>
-          <button
-            className="px-4 py-2 text-sm font-medium transition-colors"
-            style={{
-              backgroundColor: scoreMode === "average" ? "#4345AA" : "transparent",
-              color: scoreMode === "average" ? "#ffffff" : "#222222",
-            }}
-            onClick={() => setScoreMode("average")}
-            data-testid="toggle-pillar-global-average"
-          >
-            Averages
-          </button>
-          <button
-            className="px-4 py-2 text-sm font-medium transition-colors"
-            style={{
-              backgroundColor: scoreMode === "total" ? "#4345AA" : "transparent",
-              color: scoreMode === "total" ? "#ffffff" : "#222222",
-            }}
-            onClick={() => setScoreMode("total")}
-            data-testid="toggle-pillar-global-total"
-          >
-            Totals
-          </button>
-        </div>
-      </div>
-
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {(
           [
@@ -257,23 +227,15 @@ export function PillarView({ pillar }: PillarViewProps) {
                   className="text-5xl font-semibold"
                   style={{ color: "#4345AA" }}
                 >
-                  {scoreMode === "average" ? countryAvg[c.key].toFixed(2) : countryTotal[c.key]}
+                  {countryAvg[c.key].toFixed(2)}
                 </span>
-                {scoreMode === "average" ? (
-                  <span className="text-sm text-muted-foreground">/ 4.00</span>
-                ) : (
-                  <span className="text-sm text-muted-foreground">/ {pillar.indicators.length * 4}</span>
-                )}
+                <span className="text-sm text-muted-foreground">/ 4.00</span>
               </div>
               <div className="mt-2">
-                {scoreMode === "average" ? (
-                  <MaturityBadge
-                    level={getMaturityLabel(countryAvg[c.key])}
-                    size="sm"
-                  />
-                ) : (
-                  <span />
-                )}
+                <MaturityBadge
+                  level={getMaturityLabel(countryAvg[c.key])}
+                  size="sm"
+                />
               </div>
             </CardContent>
           </Card>
@@ -354,6 +316,27 @@ export function PillarView({ pillar }: PillarViewProps) {
                     </TableCell>
                   </TableRow>
                 ))}
+                <TableRow className="border-t-2" data-testid="row-indicator-total">
+                  <TableCell>
+                    <p className="text-sm font-bold leading-relaxed">Total</p>
+                  </TableCell>
+                  <TableCell className="text-center">
+                    <span className="text-sm font-bold" style={{ color: "#222222" }}>
+                      {countryTotal.georgia} / {pillar.indicators.length * 4}
+                    </span>
+                  </TableCell>
+                  <TableCell className="text-center">
+                    <span className="text-sm font-bold" style={{ color: "#222222" }}>
+                      {countryTotal.kosovo} / {pillar.indicators.length * 4}
+                    </span>
+                  </TableCell>
+                  <TableCell className="text-center">
+                    <span className="text-sm font-bold" style={{ color: "#222222" }}>
+                      {countryTotal.serbia} / {pillar.indicators.length * 4}
+                    </span>
+                  </TableCell>
+                  <TableCell />
+                </TableRow>
               </TableBody>
             </Table>
           </div>
