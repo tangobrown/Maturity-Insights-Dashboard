@@ -339,7 +339,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
             <CardHeader className="space-y-0 pb-2">
               <div className="flex flex-col items-start gap-1">
                 <img src={earthIconSrc} alt="" className="h-8 w-8" />
-                <CardTitle className="text-sm font-semibold text-muted-foreground uppercase tracking-wide" style={{ marginBottom: "80px" }}>
+                <CardTitle className="text-sm font-semibold text-muted-foreground uppercase tracking-wide" style={{ marginBottom: "40px" }}>
                   {c.name}
                 </CardTitle>
               </div>
