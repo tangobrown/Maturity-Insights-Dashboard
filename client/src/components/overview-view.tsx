@@ -513,15 +513,15 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                 <Bar
                   dataKey="Advanced"
                   stackId="a"
-                  fill="#78B860"
+                  fill="#37b37f"
                   radius={[0, 0, 0, 0]}
                 />
-                <Bar dataKey="Emerging" stackId="a" fill="#D4C751" />
-                <Bar dataKey="Nascent" stackId="a" fill="#DD8A4A" />
+                <Bar dataKey="Emerging" stackId="a" fill="#3675b7" />
+                <Bar dataKey="Nascent" stackId="a" fill="#f6cc55" />
                 <Bar
                   dataKey="Incipient"
                   stackId="a"
-                  fill="#D55858"
+                  fill="#d73a3a"
                   radius={[0, 4, 4, 0]}
                 />
               </BarChart>
