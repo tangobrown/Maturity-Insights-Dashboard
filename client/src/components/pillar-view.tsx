@@ -32,6 +32,7 @@ import type { Pillar, Indicator } from "@shared/schema";
 import { Info, BarChart3, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import earthIconSrc from "@assets/earth-fill_(1)_1772570199346.png";
 
 interface PillarViewProps {
   pillar: Pillar;
@@ -207,16 +208,19 @@ export function PillarView({ pillar }: PillarViewProps) {
           ] as const
         ).map((c) => (
           <Card key={c.key} data-testid={`card-pillar-country-${c.key}`}>
-            <CardHeader className="flex flex-row items-center justify-between gap-1 space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                {c.label}
-              </CardTitle>
+            <CardHeader className="space-y-0 pb-2">
+              <div className="flex flex-col items-start gap-1">
+                <img src={earthIconSrc} alt="" className="h-8 w-8" />
+                <CardTitle className="text-sm font-semibold text-muted-foreground uppercase tracking-wide" style={{ marginBottom: "40px" }}>
+                  {c.label}
+                </CardTitle>
+              </div>
             </CardHeader>
             <CardContent>
               <div className="flex items-baseline gap-2">
                 <span
                   className="text-3xl font-bold"
-                  style={{ color: "#1C2027" }}
+                  style={{ color: "#4345AA" }}
                 >
                   {countryAvg[c.key].toFixed(2)}
                 </span>
