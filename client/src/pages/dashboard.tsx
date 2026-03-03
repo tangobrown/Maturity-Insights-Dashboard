@@ -98,10 +98,11 @@ export default function Dashboard() {
               <>
                 <div className="mb-6">
                   <h2 className="text-xl font-bold">Overview</h2>
-                  <p className="text-sm text-muted-foreground mt-1">
-                    Combined maturity levels across all {data.pillars.length}{" "}
-                    pillars for Georgia, Kosovo, and Serbia
-                  </p>
+                  <div className="space-y-2 text-sm leading-relaxed mt-2" style={{ color: "#1C2027" }}>
+                    <p>The PAG-FA (Public Asset Governance Functional Analysis) presents a more detailed benchmarking exercise based on the nine benchmarking questions in InfraGov 2.0 framework. The PAG-FA maturity benchmarking indicators are organized around five pillars and 3 cross-cutting areas.</p>
+                    <p>The PAG-FA benchmarks are not intended to establish cross-country rankings, but rather to provide a baseline and orient countries on their current positions on PAG policies and practices. Applications of a PAG-FA usually produce an analytical report for one country, whose depth and specific focus can depend on the current client engagement.</p>
+                    <p>The application allows for the capture of a summary of key country information, as well as documentation, internet references, and relevant consolidated information folders. Teams are encouraged to use this application to provide systematic documentation of their maturity benchmarking exercises and the summary overview of current indicated maturities.</p>
+                  </div>
                 </div>
                 <OverviewView data={data} onPillarSelect={setSelectedPillar} />
               </>

@@ -195,16 +195,6 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
 
   return (
     <div className="space-y-6">
-      <Card data-testid="card-overview-intro">
-        <CardContent className="pt-6">
-          <div className="space-y-3 text-sm leading-relaxed" style={{ color: "#1C2027" }}>
-            <p>The PAG-FA (Public Asset Governance Functional Analysis) presents a more detailed benchmarking exercise based on the nine benchmarking questions in InfraGov 2.0 framework. The PAG-FA maturity benchmarking indicators are organized around five pillars and 3 cross-cutting areas.</p>
-            <p>The PAG-FA benchmarks are not intended to establish cross-country rankings, but rather to provide a baseline and orient countries on their current positions on PAG policies and practices. Applications of a PAG-FA usually produce an analytical report for one country, whose depth and specific focus can depend on the current client engagement.</p>
-            <p>The application allows for the capture of a summary of key country information, as well as documentation, internet references, and relevant consolidated information folders. Teams are encouraged to use this application to provide systematic documentation of their maturity benchmarking exercises and the summary overview of current indicated maturities.</p>
-          </div>
-        </CardContent>
-      </Card>
-
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {countryCards.map((c) => (
           <Card key={c.name} data-testid={`card-country-${c.name.toLowerCase()}`}>
