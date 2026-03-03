@@ -258,10 +258,11 @@ export function PillarView({ pillar }: PillarViewProps) {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <ResponsiveContainer width="100%" height={Math.max(400, pillar.indicators.length * 80 + 50)}>
+          <ResponsiveContainer width="100%" height={Math.max(400, pillar.indicators.length * 100 + 50)}>
             <BarChart
               data={barData}
               layout="vertical"
+              barCategoryGap="25%"
               margin={{ left: 10, right: 20, bottom: 30 }}
             >
               <CartesianGrid
@@ -273,7 +274,7 @@ export function PillarView({ pillar }: PillarViewProps) {
                 type="number"
                 domain={[0, 4]}
                 tick={{
-                  fontSize: 11,
+                  fontSize: 12,
                   fill: "hsl(var(--muted-foreground))",
                 }}
                 tickCount={5}
@@ -283,7 +284,7 @@ export function PillarView({ pillar }: PillarViewProps) {
                 type="category"
                 width={420}
                 tick={{
-                  fontSize: 11,
+                  fontSize: 13,
                   fill: "hsl(var(--muted-foreground))",
                   width: 400,
                 }}
