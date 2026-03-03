@@ -16,6 +16,7 @@ import logoSrc from "@assets/PIM-PAM_Logo_Transparent_1772526432809.png";
 
 export default function Dashboard() {
   const [selectedPillar, setSelectedPillar] = useState<string>("overview");
+  const [showFullIntro, setShowFullIntro] = useState(false);
 
   const { data, isLoading, error } = useQuery<DashboardData>({
     queryKey: ["/api/dashboard"],
@@ -98,10 +99,35 @@ export default function Dashboard() {
               <>
                 <div className="mb-6">
                   <h2 className="text-xl font-bold">Overview</h2>
-                  <div className="space-y-2 text-sm leading-relaxed mt-2" style={{ color: "#1C2027" }}>
-                    <p>The PAG-FA (Public Asset Governance Functional Analysis) presents a more detailed benchmarking exercise based on the nine benchmarking questions in InfraGov 2.0 framework. The PAG-FA maturity benchmarking indicators are organized around five pillars and 3 cross-cutting areas.</p>
-                    <p>The PAG-FA benchmarks are not intended to establish cross-country rankings, but rather to provide a baseline and orient countries on their current positions on PAG policies and practices. Applications of a PAG-FA usually produce an analytical report for one country, whose depth and specific focus can depend on the current client engagement.</p>
-                    <p>The application allows for the capture of a summary of key country information, as well as documentation, internet references, and relevant consolidated information folders. Teams are encouraged to use this application to provide systematic documentation of their maturity benchmarking exercises and the summary overview of current indicated maturities.</p>
+                  <div className="text-sm leading-relaxed mt-2" style={{ color: "#1C2027" }}>
+                    <p>
+                      The PAG-FA (Public Asset Governance Functional Analysis) presents a more detailed benchmarking exercise based on the nine benchmarking questions in InfraGov 2.0 framework. The PAG-FA maturity benchmarking indicators are organized around five pillars and 3 cross-cutting areas.{" "}
+                      {!showFullIntro && (
+                        <button
+                          className="font-medium cursor-pointer hover:underline"
+                          style={{ color: "#4345AA" }}
+                          onClick={() => setShowFullIntro(true)}
+                          data-testid="button-read-more"
+                        >
+                          Read more
+                        </button>
+                      )}
+                    </p>
+                    {showFullIntro && (
+                      <div className="space-y-2 mt-2">
+                        <p>The PAG-FA benchmarks are not intended to establish cross-country rankings, but rather to provide a baseline and orient countries on their current positions on PAG policies and practices. Applications of a PAG-FA usually produce an analytical report for one country, whose depth and specific focus can depend on the current client engagement.</p>
+                        <p>The application allows for the capture of a summary of key country information, as well as documentation, internet references, and relevant consolidated information folders. Teams are encouraged to use this application to provide systematic documentation of their maturity benchmarking exercises and the summary overview of current indicated maturities.{" "}
+                          <button
+                            className="font-medium cursor-pointer hover:underline"
+                            style={{ color: "#4345AA" }}
+                            onClick={() => setShowFullIntro(false)}
+                            data-testid="button-read-less"
+                          >
+                            Show less
+                          </button>
+                        </p>
+                      </div>
+                    )}
                   </div>
                 </div>
                 <OverviewView data={data} onPillarSelect={setSelectedPillar} />
