@@ -184,7 +184,7 @@ function HeatmapCell({ maturity }: { maturity: string }) {
 
 export function PillarView({ pillar }: PillarViewProps) {
   const barData = pillar.indicators.map((ind) => ({
-    name: truncateText(ind.indicatorName, 50),
+    name: ind.indicatorName,
     fullName: ind.indicatorName,
     Georgia: MATURITY_NUMERIC[ind.countries.georgia.maturity] || 0,
     Kosovo: MATURITY_NUMERIC[ind.countries.kosovo.maturity] || 0,
@@ -263,7 +263,7 @@ export function PillarView({ pillar }: PillarViewProps) {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <ResponsiveContainer width="100%" height={Math.max(350, pillar.indicators.length * 60 + 50)}>
+          <ResponsiveContainer width="100%" height={Math.max(400, pillar.indicators.length * 80 + 50)}>
             <BarChart
               data={barData}
               layout="vertical"
@@ -286,10 +286,11 @@ export function PillarView({ pillar }: PillarViewProps) {
               <YAxis
                 dataKey="name"
                 type="category"
-                width={320}
+                width={420}
                 tick={{
                   fontSize: 11,
                   fill: "hsl(var(--muted-foreground))",
+                  width: 400,
                 }}
               />
               <Tooltip content={<CustomTooltip />} />
@@ -347,7 +348,7 @@ export function PillarView({ pillar }: PillarViewProps) {
                 {pillar.indicators.map((ind) => (
                   <tr key={ind.indicatorNumber} className="border-t border-border/50">
                     <td className="py-2 px-2 text-sm">
-                      {truncateText(ind.indicatorName, 80)}
+                      {ind.indicatorName}
                     </td>
                     <td className="py-1 px-2">
                       <HeatmapCell maturity={ind.countries.georgia.maturity} />
@@ -411,7 +412,7 @@ export function PillarView({ pillar }: PillarViewProps) {
                   >
                     <TableCell>
                       <p className="text-sm leading-relaxed">
-                        {truncateText(ind.indicatorName, 120)}
+                        {ind.indicatorName}
                       </p>
                     </TableCell>
                     <TableCell className="text-center">
