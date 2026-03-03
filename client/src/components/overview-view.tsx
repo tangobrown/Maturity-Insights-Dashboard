@@ -129,6 +129,7 @@ function getOverallTotal(
 
 export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
   const [scoreMode, setScoreMode] = useState<"average" | "total">("average");
+  const [pillarChartMode, setPillarChartMode] = useState<"average" | "total">("average");
   const summaries = computePillarSummaries(data);
 
   const radarData = summaries.map((s) => ({
@@ -343,21 +344,51 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
       </div>
 
       <Card data-testid="card-pillar-comparison">
-        <CardHeader>
+        <CardHeader className="flex flex-row items-center justify-between space-y-0">
           <CardTitle className="text-lg font-semibold">
             Pillar-by-Pillar Comparison
           </CardTitle>
+          <div className="flex items-center rounded-lg border overflow-hidden" style={{ borderColor: "#CED3DF" }}>
+            <button
+              className="px-3 py-1.5 text-sm font-medium transition-colors"
+              style={{
+                backgroundColor: pillarChartMode === "average" ? "#4345AA" : "transparent",
+                color: pillarChartMode === "average" ? "#ffffff" : "#222222",
+              }}
+              onClick={() => setPillarChartMode("average")}
+              data-testid="toggle-pillar-average"
+            >
+              Average
+            </button>
+            <button
+              className="px-3 py-1.5 text-sm font-medium transition-colors"
+              style={{
+                backgroundColor: pillarChartMode === "total" ? "#4345AA" : "transparent",
+                color: pillarChartMode === "total" ? "#ffffff" : "#222222",
+              }}
+              onClick={() => setPillarChartMode("total")}
+              data-testid="toggle-pillar-total"
+            >
+              Total
+            </button>
+          </div>
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={Math.max(300, summaries.length * 60)}>
             <BarChart
-              data={summaries.map((s) => ({
-                name: s.pillarName,
-                fullName: s.pillarName,
-                Georgia: s.georgia,
-                Kosovo: s.kosovo,
-                Serbia: s.serbia,
-              }))}
+              data={summaries.map((s) => {
+                const pillarData = data.pillars.find(p => p.number === s.pillarNumber);
+                const gTotal = pillarData ? pillarData.indicators.reduce((sum, ind) => sum + (MATURITY_NUMERIC[ind.countries.georgia.maturity] || 0), 0) : 0;
+                const kTotal = pillarData ? pillarData.indicators.reduce((sum, ind) => sum + (MATURITY_NUMERIC[ind.countries.kosovo.maturity] || 0), 0) : 0;
+                const sTotal = pillarData ? pillarData.indicators.reduce((sum, ind) => sum + (MATURITY_NUMERIC[ind.countries.serbia.maturity] || 0), 0) : 0;
+                return {
+                  name: s.pillarName,
+                  fullName: s.pillarName,
+                  Georgia: pillarChartMode === "average" ? s.georgia : gTotal,
+                  Kosovo: pillarChartMode === "average" ? s.kosovo : kTotal,
+                  Serbia: pillarChartMode === "average" ? s.serbia : sTotal,
+                };
+              })}
               layout="vertical"
               margin={{ left: 20, right: 20 }}
             >
@@ -368,7 +399,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
               />
               <XAxis
                 type="number"
-                domain={[0, 4]}
+                domain={pillarChartMode === "average" ? [0, 4] : [0, "auto"]}
                 tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
                 tickCount={5}
               />
