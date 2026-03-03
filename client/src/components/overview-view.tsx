@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   RadarChart,
@@ -115,7 +116,15 @@ const CustomBarTooltip = ({ active, payload, label }: any) => {
   return null;
 };
 
+function getOverallTotal(
+  summaries: PillarSummary[],
+  country: "georgia" | "kosovo" | "serbia"
+): number {
+  return parseFloat(summaries.reduce((sum, s) => sum + s[country], 0).toFixed(2));
+}
+
 export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
+  const [scoreMode, setScoreMode] = useState<"average" | "total">("average");
   const summaries = computePillarSummaries(data);
 
   const radarData = summaries.map((s) => ({
@@ -391,8 +400,32 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
       </Card>
 
       <Card data-testid="card-overview-table">
-        <CardHeader>
+        <CardHeader className="flex flex-row items-center justify-between space-y-0">
           <CardTitle className="text-lg font-semibold">Summary Table</CardTitle>
+          <div className="flex items-center rounded-lg border overflow-hidden" style={{ borderColor: "#CED3DF" }}>
+            <button
+              className="px-3 py-1.5 text-sm font-medium transition-colors"
+              style={{
+                backgroundColor: scoreMode === "average" ? "#4345AA" : "transparent",
+                color: scoreMode === "average" ? "#ffffff" : "#222222",
+              }}
+              onClick={() => setScoreMode("average")}
+              data-testid="toggle-average"
+            >
+              Average
+            </button>
+            <button
+              className="px-3 py-1.5 text-sm font-medium transition-colors"
+              style={{
+                backgroundColor: scoreMode === "total" ? "#4345AA" : "transparent",
+                color: scoreMode === "total" ? "#ffffff" : "#222222",
+              }}
+              onClick={() => setScoreMode("total")}
+              data-testid="toggle-total"
+            >
+              Total
+            </button>
+          </div>
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
@@ -415,7 +448,12 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {summaries.map((s) => (
+                {summaries.map((s) => {
+                  const pillarData = data.pillars.find(p => p.number === s.pillarNumber);
+                  const georgiaTotal = pillarData ? pillarData.indicators.reduce((sum, ind) => sum + (MATURITY_NUMERIC[ind.countries.georgia.maturity] || 0), 0) : 0;
+                  const kosovoTotal = pillarData ? pillarData.indicators.reduce((sum, ind) => sum + (MATURITY_NUMERIC[ind.countries.kosovo.maturity] || 0), 0) : 0;
+                  const serbiaTotal = pillarData ? pillarData.indicators.reduce((sum, ind) => sum + (MATURITY_NUMERIC[ind.countries.serbia.maturity] || 0), 0) : 0;
+                  return (
                   <TableRow key={s.pillarNumber} data-testid={`row-pillar-${s.pillarNumber}`}>
                     <TableCell>
                       <button
@@ -436,12 +474,14 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                           className="font-semibold"
                           style={{ color: "#222222" }}
                         >
-                          {s.georgia.toFixed(2)}
+                          {scoreMode === "average" ? s.georgia.toFixed(2) : georgiaTotal}
                         </span>
-                        <MaturityBadge
-                          level={getMaturityLabel(s.georgia)}
-                          size="sm"
-                        />
+                        {scoreMode === "average" && (
+                          <MaturityBadge
+                            level={getMaturityLabel(s.georgia)}
+                            size="sm"
+                          />
+                        )}
                       </div>
                     </TableCell>
                     <TableCell className="text-center">
@@ -450,12 +490,14 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                           className="font-semibold"
                           style={{ color: "#222222" }}
                         >
-                          {s.kosovo.toFixed(2)}
+                          {scoreMode === "average" ? s.kosovo.toFixed(2) : kosovoTotal}
                         </span>
-                        <MaturityBadge
-                          level={getMaturityLabel(s.kosovo)}
-                          size="sm"
-                        />
+                        {scoreMode === "average" && (
+                          <MaturityBadge
+                            level={getMaturityLabel(s.kosovo)}
+                            size="sm"
+                          />
+                        )}
                       </div>
                     </TableCell>
                     <TableCell className="text-center">
@@ -464,18 +506,21 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                           className="font-semibold"
                           style={{ color: "#222222" }}
                         >
-                          {s.serbia.toFixed(2)}
+                          {scoreMode === "average" ? s.serbia.toFixed(2) : serbiaTotal}
                         </span>
-                        <MaturityBadge
-                          level={getMaturityLabel(s.serbia)}
-                          size="sm"
-                        />
+                        {scoreMode === "average" && (
+                          <MaturityBadge
+                            level={getMaturityLabel(s.serbia)}
+                            size="sm"
+                          />
+                        )}
                       </div>
                     </TableCell>
                   </TableRow>
-                ))}
+                  );
+                })}
                 <TableRow className="bg-muted/30 font-semibold">
-                  <TableCell className="font-bold">Overall Average</TableCell>
+                  <TableCell className="font-bold">{scoreMode === "average" ? "Overall Average" : "Overall Total"}</TableCell>
                   <TableCell className="text-center font-bold">
                     {totalIndicators}
                   </TableCell>
@@ -485,12 +530,14 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                         className="font-bold"
                         style={{ color: "#222222" }}
                       >
-                        {georgiaOverall.toFixed(2)}
+                        {scoreMode === "average" ? georgiaOverall.toFixed(2) : getOverallTotal(summaries, "georgia").toFixed(2)}
                       </span>
-                      <MaturityBadge
-                        level={getMaturityLabel(georgiaOverall)}
-                        size="sm"
-                      />
+                      {scoreMode === "average" && (
+                        <MaturityBadge
+                          level={getMaturityLabel(georgiaOverall)}
+                          size="sm"
+                        />
+                      )}
                     </div>
                   </TableCell>
                   <TableCell className="text-center">
@@ -499,12 +546,14 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                         className="font-bold"
                         style={{ color: "#222222" }}
                       >
-                        {kosovoOverall.toFixed(2)}
+                        {scoreMode === "average" ? kosovoOverall.toFixed(2) : getOverallTotal(summaries, "kosovo").toFixed(2)}
                       </span>
-                      <MaturityBadge
-                        level={getMaturityLabel(kosovoOverall)}
-                        size="sm"
-                      />
+                      {scoreMode === "average" && (
+                        <MaturityBadge
+                          level={getMaturityLabel(kosovoOverall)}
+                          size="sm"
+                        />
+                      )}
                     </div>
                   </TableCell>
                   <TableCell className="text-center">
@@ -513,12 +562,14 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                         className="font-bold"
                         style={{ color: "#222222" }}
                       >
-                        {serbiaOverall.toFixed(2)}
+                        {scoreMode === "average" ? serbiaOverall.toFixed(2) : getOverallTotal(summaries, "serbia").toFixed(2)}
                       </span>
-                      <MaturityBadge
-                        level={getMaturityLabel(serbiaOverall)}
-                        size="sm"
-                      />
+                      {scoreMode === "average" && (
+                        <MaturityBadge
+                          level={getMaturityLabel(serbiaOverall)}
+                          size="sm"
+                        />
+                      )}
                     </div>
                   </TableCell>
                 </TableRow>
