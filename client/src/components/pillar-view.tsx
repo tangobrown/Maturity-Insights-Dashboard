@@ -71,7 +71,7 @@ function IndicatorDetailDialog({ indicator }: { indicator: Indicator }) {
     <Dialog>
       <DialogTrigger asChild>
         <Button size="icon" variant="ghost" data-testid={`button-detail-${indicator.indicatorNumber}`}>
-          <Info className="h-4 w-4" />
+          <Info className="h-4 w-4" style={{ color: "#4345AA" }} />
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-2xl max-h-[85vh]">
@@ -253,7 +253,7 @@ export function PillarView({ pillar }: PillarViewProps) {
       <Card data-testid="card-pillar-bar-chart">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <BarChart3 className="h-4 w-4" />
+            <BarChart3 className="h-4 w-4" style={{ color: "#4345AA" }} />
             Maturity Levels by Indicator
           </CardTitle>
         </CardHeader>
@@ -316,7 +316,7 @@ export function PillarView({ pillar }: PillarViewProps) {
       <Card data-testid="card-pillar-heatmap">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <TableIcon className="h-4 w-4" />
+            <TableIcon className="h-4 w-4" style={{ color: "#4345AA" }} />
             Maturity Heatmap
           </CardTitle>
         </CardHeader>
@@ -377,7 +377,7 @@ export function PillarView({ pillar }: PillarViewProps) {
       <Card data-testid="card-pillar-detail-table">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <FileText className="h-4 w-4" />
+            <FileText className="h-4 w-4" style={{ color: "#4345AA" }} />
             Detailed Indicator Table
           </CardTitle>
         </CardHeader>

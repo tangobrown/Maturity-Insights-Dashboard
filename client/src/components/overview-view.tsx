@@ -188,13 +188,13 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
               <CardTitle className="text-sm font-medium text-muted-foreground">
                 {c.name}
               </CardTitle>
-              <c.icon className="h-4 w-4 text-muted-foreground" />
+              <c.icon className="h-4 w-4" style={{ color: "#4345AA" }} />
             </CardHeader>
             <CardContent>
               <div className="flex items-baseline gap-2">
                 <span
                   className="text-3xl font-bold"
-                  style={{ color: c.color }}
+                  style={{ color: "#4345AA" }}
                 >
                   {c.score.toFixed(2)}
                 </span>
@@ -211,7 +211,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
             <CardTitle className="text-sm font-medium text-muted-foreground">
               Total Indicators
             </CardTitle>
-            <Target className="h-4 w-4 text-muted-foreground" />
+            <Target className="h-4 w-4" style={{ color: "#4345AA" }} />
           </CardHeader>
           <CardContent>
             <div className="flex items-baseline gap-2">
@@ -230,7 +230,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
         <Card data-testid="card-radar-chart">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <TrendingUp className="h-4 w-4" />
+              <TrendingUp className="h-4 w-4" style={{ color: "#4345AA" }} />
               Maturity Comparison by Pillar
             </CardTitle>
           </CardHeader>
@@ -284,7 +284,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
         <Card data-testid="card-distribution-chart">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <BarChart3 className="h-4 w-4" />
+              <BarChart3 className="h-4 w-4" style={{ color: "#4345AA" }} />
               Maturity Level Distribution
             </CardTitle>
           </CardHeader>
