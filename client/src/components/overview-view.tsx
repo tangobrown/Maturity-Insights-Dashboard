@@ -1,0 +1,531 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  RadarChart,
+  PolarGrid,
+  PolarAngleAxis,
+  PolarRadiusAxis,
+  Radar,
+  Legend,
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Cell,
+} from "recharts";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { MaturityBadge } from "./maturity-badge";
+import { COUNTRY_COLORS, MATURITY_NUMERIC } from "@/lib/constants";
+import type { DashboardData, PillarSummary } from "@shared/schema";
+import { TrendingUp, Globe, BarChart3, Target } from "lucide-react";
+
+interface OverviewViewProps {
+  data: DashboardData;
+}
+
+function computePillarSummaries(data: DashboardData): PillarSummary[] {
+  return data.pillars.map((pillar) => {
+    const count = pillar.indicators.length || 1;
+    const georgiaAvg =
+      pillar.indicators.reduce(
+        (sum, ind) =>
+          sum + (MATURITY_NUMERIC[ind.countries.georgia.maturity] || 0),
+        0
+      ) / count;
+    const kosovoAvg =
+      pillar.indicators.reduce(
+        (sum, ind) =>
+          sum + (MATURITY_NUMERIC[ind.countries.kosovo.maturity] || 0),
+        0
+      ) / count;
+    const serbiaAvg =
+      pillar.indicators.reduce(
+        (sum, ind) =>
+          sum + (MATURITY_NUMERIC[ind.countries.serbia.maturity] || 0),
+        0
+      ) / count;
+
+    return {
+      pillarNumber: pillar.number,
+      pillarName: pillar.name,
+      georgia: parseFloat(georgiaAvg.toFixed(2)),
+      kosovo: parseFloat(kosovoAvg.toFixed(2)),
+      serbia: parseFloat(serbiaAvg.toFixed(2)),
+      indicatorCount: count,
+    };
+  });
+}
+
+function getOverallAverage(
+  summaries: PillarSummary[],
+  country: "georgia" | "kosovo" | "serbia"
+): number {
+  const total = summaries.reduce((sum, s) => sum + s[country], 0);
+  return parseFloat((total / summaries.length).toFixed(2));
+}
+
+function getMaturityLabel(score: number): string {
+  if (score >= 3.5) return "Advanced";
+  if (score >= 2.5) return "Emerging";
+  if (score >= 1.5) return "Nascent";
+  return "Incipient";
+}
+
+const CustomRadarTooltip = ({ active, payload }: any) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="bg-card border border-card-border rounded-md p-3 shadow-md">
+        <p className="font-semibold text-sm text-foreground mb-1">
+          {payload[0]?.payload?.pillar}
+        </p>
+        {payload.map((entry: any, index: number) => (
+          <p key={index} className="text-xs" style={{ color: entry.color }}>
+            {entry.name}: {entry.value.toFixed(2)}
+          </p>
+        ))}
+      </div>
+    );
+  }
+  return null;
+};
+
+const CustomBarTooltip = ({ active, payload, label }: any) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="bg-card border border-card-border rounded-md p-3 shadow-md">
+        <p className="font-semibold text-sm text-foreground mb-1">{label}</p>
+        {payload.map((entry: any, index: number) => (
+          <p key={index} className="text-xs" style={{ color: entry.color }}>
+            {entry.name}: {entry.value.toFixed(2)}
+          </p>
+        ))}
+      </div>
+    );
+  }
+  return null;
+};
+
+export function OverviewView({ data }: OverviewViewProps) {
+  const summaries = computePillarSummaries(data);
+
+  const radarData = summaries.map((s) => ({
+    pillar: s.pillarName.length > 20 ? s.pillarName.substring(0, 18) + "..." : s.pillarName,
+    fullName: s.pillarName,
+    Georgia: s.georgia,
+    Kosovo: s.kosovo,
+    Serbia: s.serbia,
+  }));
+
+  const georgiaOverall = getOverallAverage(summaries, "georgia");
+  const kosovoOverall = getOverallAverage(summaries, "kosovo");
+  const serbiaOverall = getOverallAverage(summaries, "serbia");
+
+  const totalIndicators = data.pillars.reduce(
+    (sum, p) => sum + p.indicators.length,
+    0
+  );
+
+  const countryCards = [
+    {
+      name: "Georgia",
+      score: georgiaOverall,
+      color: COUNTRY_COLORS.Georgia,
+      icon: Globe,
+    },
+    {
+      name: "Kosovo",
+      score: kosovoOverall,
+      color: COUNTRY_COLORS.Kosovo,
+      icon: Globe,
+    },
+    {
+      name: "Serbia",
+      score: serbiaOverall,
+      color: COUNTRY_COLORS.Serbia,
+      icon: Globe,
+    },
+  ];
+
+  const maturityDistribution = data.pillars.flatMap((p) =>
+    p.indicators.flatMap((ind) => [
+      { country: "Georgia", maturity: ind.countries.georgia.maturity },
+      { country: "Kosovo", maturity: ind.countries.kosovo.maturity },
+      { country: "Serbia", maturity: ind.countries.serbia.maturity },
+    ])
+  );
+
+  const distributionData = ["Georgia", "Kosovo", "Serbia"].map((country) => {
+    const countryData = maturityDistribution.filter(
+      (d) => d.country === country
+    );
+    return {
+      country,
+      Advanced: countryData.filter((d) => d.maturity === "Advanced").length,
+      Emerging: countryData.filter(
+        (d) => d.maturity === "Emerging" || d.maturity === "Intermediate"
+      ).length,
+      Nascent: countryData.filter((d) => d.maturity === "Nascent").length,
+      Incipient: countryData.filter((d) => d.maturity === "Incipient").length,
+    };
+  });
+
+  return (
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {countryCards.map((c) => (
+          <Card key={c.name} data-testid={`card-country-${c.name.toLowerCase()}`}>
+            <CardHeader className="flex flex-row items-center justify-between gap-1 space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium text-muted-foreground">
+                {c.name}
+              </CardTitle>
+              <c.icon className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="flex items-baseline gap-2">
+                <span
+                  className="text-3xl font-bold"
+                  style={{ color: c.color }}
+                >
+                  {c.score.toFixed(2)}
+                </span>
+                <span className="text-sm text-muted-foreground">/ 4.00</span>
+              </div>
+              <div className="mt-2">
+                <MaturityBadge level={getMaturityLabel(c.score)} size="sm" />
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+        <Card data-testid="card-total-indicators">
+          <CardHeader className="flex flex-row items-center justify-between gap-1 space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium text-muted-foreground">
+              Total Indicators
+            </CardTitle>
+            <Target className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="flex items-baseline gap-2">
+              <span className="text-3xl font-bold text-foreground">
+                {totalIndicators}
+              </span>
+              <span className="text-sm text-muted-foreground">
+                across {data.pillars.length} pillars
+              </span>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Card data-testid="card-radar-chart">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-base">
+              <TrendingUp className="h-4 w-4" />
+              Maturity Comparison by Pillar
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={380}>
+              <RadarChart data={radarData} cx="50%" cy="50%" outerRadius="70%">
+                <PolarGrid stroke="hsl(var(--border))" />
+                <PolarAngleAxis
+                  dataKey="pillar"
+                  tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                />
+                <PolarRadiusAxis
+                  angle={90}
+                  domain={[0, 4]}
+                  tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
+                  tickCount={5}
+                />
+                <Radar
+                  name="Georgia"
+                  dataKey="Georgia"
+                  stroke={COUNTRY_COLORS.Georgia}
+                  fill={COUNTRY_COLORS.Georgia}
+                  fillOpacity={0.15}
+                  strokeWidth={2}
+                />
+                <Radar
+                  name="Kosovo"
+                  dataKey="Kosovo"
+                  stroke={COUNTRY_COLORS.Kosovo}
+                  fill={COUNTRY_COLORS.Kosovo}
+                  fillOpacity={0.15}
+                  strokeWidth={2}
+                />
+                <Radar
+                  name="Serbia"
+                  dataKey="Serbia"
+                  stroke={COUNTRY_COLORS.Serbia}
+                  fill={COUNTRY_COLORS.Serbia}
+                  fillOpacity={0.15}
+                  strokeWidth={2}
+                />
+                <Tooltip content={<CustomRadarTooltip />} />
+                <Legend
+                  wrapperStyle={{ fontSize: "12px" }}
+                />
+              </RadarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+        <Card data-testid="card-distribution-chart">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-base">
+              <BarChart3 className="h-4 w-4" />
+              Maturity Level Distribution
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={380}>
+              <BarChart data={distributionData} layout="vertical">
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="hsl(var(--border))"
+                  horizontal={false}
+                />
+                <XAxis
+                  type="number"
+                  tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
+                />
+                <YAxis
+                  dataKey="country"
+                  type="category"
+                  width={70}
+                  tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
+                />
+                <Tooltip content={<CustomBarTooltip />} />
+                <Legend wrapperStyle={{ fontSize: "12px" }} />
+                <Bar
+                  dataKey="Advanced"
+                  stackId="a"
+                  fill="#059669"
+                  radius={[0, 0, 0, 0]}
+                />
+                <Bar dataKey="Emerging" stackId="a" fill="#2563eb" />
+                <Bar dataKey="Nascent" stackId="a" fill="#d97706" />
+                <Bar
+                  dataKey="Incipient"
+                  stackId="a"
+                  fill="#dc2626"
+                  radius={[0, 4, 4, 0]}
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card data-testid="card-pillar-comparison">
+        <CardHeader>
+          <CardTitle className="text-base">
+            Pillar-by-Pillar Comparison
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ResponsiveContainer width="100%" height={Math.max(300, summaries.length * 60)}>
+            <BarChart
+              data={summaries.map((s) => ({
+                name:
+                  s.pillarName.length > 25
+                    ? s.pillarName.substring(0, 23) + "..."
+                    : s.pillarName,
+                fullName: s.pillarName,
+                Georgia: s.georgia,
+                Kosovo: s.kosovo,
+                Serbia: s.serbia,
+              }))}
+              layout="vertical"
+              margin={{ left: 20, right: 20 }}
+            >
+              <CartesianGrid
+                strokeDasharray="3 3"
+                stroke="hsl(var(--border))"
+                horizontal={false}
+              />
+              <XAxis
+                type="number"
+                domain={[0, 4]}
+                tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
+                tickCount={5}
+              />
+              <YAxis
+                dataKey="name"
+                type="category"
+                width={180}
+                tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
+              />
+              <Tooltip content={<CustomBarTooltip />} />
+              <Legend wrapperStyle={{ fontSize: "12px" }} />
+              <Bar
+                dataKey="Georgia"
+                fill={COUNTRY_COLORS.Georgia}
+                radius={[0, 4, 4, 0]}
+                barSize={14}
+              />
+              <Bar
+                dataKey="Kosovo"
+                fill={COUNTRY_COLORS.Kosovo}
+                radius={[0, 4, 4, 0]}
+                barSize={14}
+              />
+              <Bar
+                dataKey="Serbia"
+                fill={COUNTRY_COLORS.Serbia}
+                radius={[0, 4, 4, 0]}
+                barSize={14}
+              />
+            </BarChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
+
+      <Card data-testid="card-overview-table">
+        <CardHeader>
+          <CardTitle className="text-base">Summary Table</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="min-w-[50px]">#</TableHead>
+                  <TableHead className="min-w-[200px]">Pillar</TableHead>
+                  <TableHead className="text-center min-w-[80px]">
+                    Indicators
+                  </TableHead>
+                  <TableHead className="text-center min-w-[120px]">
+                    Georgia
+                  </TableHead>
+                  <TableHead className="text-center min-w-[120px]">
+                    Kosovo
+                  </TableHead>
+                  <TableHead className="text-center min-w-[120px]">
+                    Serbia
+                  </TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {summaries.map((s) => (
+                  <TableRow key={s.pillarNumber} data-testid={`row-pillar-${s.pillarNumber}`}>
+                    <TableCell className="font-medium text-muted-foreground">
+                      {s.pillarNumber}
+                    </TableCell>
+                    <TableCell className="font-medium">
+                      {s.pillarName}
+                    </TableCell>
+                    <TableCell className="text-center">
+                      {s.indicatorCount}
+                    </TableCell>
+                    <TableCell className="text-center">
+                      <div className="flex flex-col items-center gap-1">
+                        <span
+                          className="font-semibold"
+                          style={{ color: COUNTRY_COLORS.Georgia }}
+                        >
+                          {s.georgia.toFixed(2)}
+                        </span>
+                        <MaturityBadge
+                          level={getMaturityLabel(s.georgia)}
+                          size="sm"
+                        />
+                      </div>
+                    </TableCell>
+                    <TableCell className="text-center">
+                      <div className="flex flex-col items-center gap-1">
+                        <span
+                          className="font-semibold"
+                          style={{ color: COUNTRY_COLORS.Kosovo }}
+                        >
+                          {s.kosovo.toFixed(2)}
+                        </span>
+                        <MaturityBadge
+                          level={getMaturityLabel(s.kosovo)}
+                          size="sm"
+                        />
+                      </div>
+                    </TableCell>
+                    <TableCell className="text-center">
+                      <div className="flex flex-col items-center gap-1">
+                        <span
+                          className="font-semibold"
+                          style={{ color: COUNTRY_COLORS.Serbia }}
+                        >
+                          {s.serbia.toFixed(2)}
+                        </span>
+                        <MaturityBadge
+                          level={getMaturityLabel(s.serbia)}
+                          size="sm"
+                        />
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+                <TableRow className="bg-muted/30 font-semibold">
+                  <TableCell></TableCell>
+                  <TableCell className="font-bold">Overall Average</TableCell>
+                  <TableCell className="text-center font-bold">
+                    {totalIndicators}
+                  </TableCell>
+                  <TableCell className="text-center">
+                    <div className="flex flex-col items-center gap-1">
+                      <span
+                        className="font-bold"
+                        style={{ color: COUNTRY_COLORS.Georgia }}
+                      >
+                        {georgiaOverall.toFixed(2)}
+                      </span>
+                      <MaturityBadge
+                        level={getMaturityLabel(georgiaOverall)}
+                        size="sm"
+                      />
+                    </div>
+                  </TableCell>
+                  <TableCell className="text-center">
+                    <div className="flex flex-col items-center gap-1">
+                      <span
+                        className="font-bold"
+                        style={{ color: COUNTRY_COLORS.Kosovo }}
+                      >
+                        {kosovoOverall.toFixed(2)}
+                      </span>
+                      <MaturityBadge
+                        level={getMaturityLabel(kosovoOverall)}
+                        size="sm"
+                      />
+                    </div>
+                  </TableCell>
+                  <TableCell className="text-center">
+                    <div className="flex flex-col items-center gap-1">
+                      <span
+                        className="font-bold"
+                        style={{ color: COUNTRY_COLORS.Serbia }}
+                      >
+                        {serbiaOverall.toFixed(2)}
+                      </span>
+                      <MaturityBadge
+                        level={getMaturityLabel(serbiaOverall)}
+                        size="sm"
+                      />
+                    </div>
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

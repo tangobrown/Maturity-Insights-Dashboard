@@ -1,18 +1,59 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
-});
+export const maturityLevels = ["Incipient", "Nascent", "Emerging", "Intermediate", "Advanced"] as const;
+export type MaturityLevel = typeof maturityLevels[number];
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
-});
+export const maturityNumericMap: Record<string, number> = {
+  "Incipient": 1,
+  "Nascent": 2,
+  "Emerging": 3,
+  "Intermediate": 3,
+  "Advanced": 4,
+};
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+export const countryNames = ["Georgia", "Kosovo", "Serbia"] as const;
+export type CountryName = typeof countryNames[number];
+
+export interface CountryMaturity {
+  results: string;
+  maturity: string;
+  score: number;
+}
+
+export interface Indicator {
+  pillarNumber: string;
+  pillarName: string;
+  indicatorNumber: number;
+  indicatorName: string;
+  definition: string;
+  scoringCriteria: {
+    advanced: string;
+    emerging: string;
+    nascent: string;
+    incipient: string;
+  };
+  countries: {
+    georgia: CountryMaturity;
+    kosovo: CountryMaturity;
+    serbia: CountryMaturity;
+  };
+}
+
+export interface Pillar {
+  number: string;
+  name: string;
+  indicators: Indicator[];
+}
+
+export interface DashboardData {
+  pillars: Pillar[];
+}
+
+export interface PillarSummary {
+  pillarNumber: string;
+  pillarName: string;
+  georgia: number;
+  kosovo: number;
+  serbia: number;
+  indicatorCount: number;
+}

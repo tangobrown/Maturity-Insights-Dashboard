@@ -1,0 +1,155 @@
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
+import { OverviewView } from "@/components/overview-view";
+import { PillarView } from "@/components/pillar-view";
+import type { DashboardData } from "@shared/schema";
+import { Shield, AlertTriangle } from "lucide-react";
+
+export default function Dashboard() {
+  const [selectedPillar, setSelectedPillar] = useState<string>("overview");
+
+  const { data, isLoading, error } = useQuery<DashboardData>({
+    queryKey: ["/api/dashboard"],
+  });
+
+  if (error) {
+    return (
+      <div className="flex items-center justify-center min-h-[60vh]">
+        <div className="text-center space-y-3">
+          <AlertTriangle className="h-12 w-12 text-destructive mx-auto" />
+          <h2 className="text-lg font-semibold">Unable to Load Data</h2>
+          <p className="text-sm text-muted-foreground max-w-md">
+            There was an issue fetching the governance data. Please try
+            refreshing the page.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      <header className="border-b bg-card/50 backdrop-blur-sm sticky top-0 z-50">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-4 h-16">
+            <div className="flex items-center gap-3">
+              <div className="flex items-center justify-center w-9 h-9 rounded-md bg-primary text-primary-foreground">
+                <Shield className="h-5 w-5" />
+              </div>
+              <div>
+                <h1 className="text-base font-bold tracking-tight">
+                  Public Asset Governance
+                </h1>
+                <p className="text-xs text-muted-foreground hidden sm:block">
+                  Maturity Level Dashboard
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <Select
+                value={selectedPillar}
+                onValueChange={setSelectedPillar}
+              >
+                <SelectTrigger
+                  className="w-[280px]"
+                  data-testid="select-pillar-filter"
+                >
+                  <SelectValue placeholder="Select a view" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="overview" data-testid="option-overview">
+                    Overview
+                  </SelectItem>
+                  {data?.pillars.map((pillar) => (
+                    <SelectItem
+                      key={pillar.number}
+                      value={pillar.number}
+                      data-testid={`option-pillar-${pillar.number}`}
+                    >
+                      {pillar.number}. {pillar.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {isLoading ? (
+          <LoadingSkeleton />
+        ) : data ? (
+          <>
+            {selectedPillar === "overview" ? (
+              <>
+                <div className="mb-6">
+                  <h2 className="text-xl font-bold">Overview</h2>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Combined maturity levels across all {data.pillars.length}{" "}
+                    pillars for Georgia, Kosovo, and Serbia
+                  </p>
+                </div>
+                <OverviewView data={data} />
+              </>
+            ) : (
+              (() => {
+                const pillar = data.pillars.find(
+                  (p) => p.number === selectedPillar
+                );
+                if (!pillar) return null;
+                return (
+                  <>
+                    <div className="mb-6">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="text-sm font-medium text-muted-foreground">
+                          Pillar {pillar.number}
+                        </span>
+                      </div>
+                      <h2 className="text-xl font-bold">{pillar.name}</h2>
+                      <p className="text-sm text-muted-foreground mt-1">
+                        {pillar.indicators.length} indicators assessed across 3
+                        countries
+                      </p>
+                    </div>
+                    <PillarView pillar={pillar} />
+                  </>
+                );
+              })()
+            )}
+          </>
+        ) : null}
+      </main>
+    </div>
+  );
+}
+
+function LoadingSkeleton() {
+  return (
+    <div className="space-y-6">
+      <div>
+        <Skeleton className="h-7 w-48 mb-2" />
+        <Skeleton className="h-4 w-96" />
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {[...Array(4)].map((_, i) => (
+          <Skeleton key={i} className="h-32 rounded-md" />
+        ))}
+      </div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Skeleton className="h-96 rounded-md" />
+        <Skeleton className="h-96 rounded-md" />
+      </div>
+      <Skeleton className="h-64 rounded-md" />
+    </div>
+  );
+}
