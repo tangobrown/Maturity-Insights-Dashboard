@@ -27,7 +27,7 @@ import {
 import { MaturityBadge } from "./maturity-badge";
 import { COUNTRY_COLORS, MATURITY_NUMERIC } from "@/lib/constants";
 import type { DashboardData, PillarSummary } from "@shared/schema";
-import { TrendingUp, BarChart3, Target, Info } from "lucide-react";
+import { TrendingUp, BarChart3, Info } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -333,12 +333,12 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {countryCards.map((c) => (
           <Card key={c.name} data-testid={`card-country-${c.name.toLowerCase()}`}>
             <CardHeader className="space-y-0 pb-2">
-              <div className="flex items-center gap-2">
-                <img src={earthIconSrc} alt="" className="h-5 w-5" />
+              <div className="flex flex-col items-start gap-1">
+                <img src={earthIconSrc} alt="" className="h-8 w-8" />
                 <CardTitle className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
                   {c.name}
                 </CardTitle>
@@ -354,33 +354,13 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                 </span>
                 <span className="text-sm text-muted-foreground">/ 4.00</span>
               </div>
-              <div className="mt-2">
+              <div className="flex items-center justify-between mt-2">
                 <MaturityBadge level={getMaturityLabel(c.score)} size="sm" />
-              </div>
-              <div className="flex justify-end mt-3">
                 <CountrySummaryDialog countryName={c.name} countryKey={c.key} summaries={summaries} data={data} />
               </div>
             </CardContent>
           </Card>
         ))}
-        <Card data-testid="card-total-indicators">
-          <CardHeader className="flex flex-row items-center justify-between gap-1 space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Total Indicators
-            </CardTitle>
-            <Target className="h-4 w-4" style={{ color: "#4345AA" }} />
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-bold" style={{ color: "#4345AA" }}>
-                {totalIndicators}
-              </span>
-              <span className="text-sm text-muted-foreground">
-                across {data.pillars.length} pillars
-              </span>
-            </div>
-          </CardContent>
-        </Card>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
