@@ -117,10 +117,14 @@ const CustomBarTooltip = ({ active, payload, label }: any) => {
 };
 
 function getOverallTotal(
-  summaries: PillarSummary[],
+  data: DashboardData,
   country: "georgia" | "kosovo" | "serbia"
 ): number {
-  return parseFloat(summaries.reduce((sum, s) => sum + s[country], 0).toFixed(2));
+  return data.pillars.reduce((sum, pillar) => {
+    return sum + pillar.indicators.reduce((iSum, ind) => {
+      return iSum + (MATURITY_NUMERIC[ind.countries[country].maturity] || 0);
+    }, 0);
+  }, 0);
 }
 
 export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
@@ -530,7 +534,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                         className="font-bold"
                         style={{ color: "#222222" }}
                       >
-                        {scoreMode === "average" ? georgiaOverall.toFixed(2) : getOverallTotal(summaries, "georgia").toFixed(2)}
+                        {scoreMode === "average" ? georgiaOverall.toFixed(2) : getOverallTotal(data, "georgia")}
                       </span>
                       {scoreMode === "average" && (
                         <MaturityBadge
@@ -546,7 +550,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                         className="font-bold"
                         style={{ color: "#222222" }}
                       >
-                        {scoreMode === "average" ? kosovoOverall.toFixed(2) : getOverallTotal(summaries, "kosovo").toFixed(2)}
+                        {scoreMode === "average" ? kosovoOverall.toFixed(2) : getOverallTotal(data, "kosovo")}
                       </span>
                       {scoreMode === "average" && (
                         <MaturityBadge
@@ -562,7 +566,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                         className="font-bold"
                         style={{ color: "#222222" }}
                       >
-                        {scoreMode === "average" ? serbiaOverall.toFixed(2) : getOverallTotal(summaries, "serbia").toFixed(2)}
+                        {scoreMode === "average" ? serbiaOverall.toFixed(2) : getOverallTotal(data, "serbia")}
                       </span>
                       {scoreMode === "average" && (
                         <MaturityBadge
