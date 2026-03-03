@@ -114,7 +114,34 @@ export default function Dashboard() {
                       )}
                     </p>
                     {showFullIntro && (
-                      <div className="space-y-2 mt-2">
+                      <div className="space-y-4 mt-3">
+                        <p className="font-semibold" style={{ color: "#1C2027" }}>Indicators are based on 4 maturity levels:</p>
+                        <div className="grid grid-cols-4 gap-4">
+                          <div className="flex flex-col items-center text-center gap-2">
+                            <div className="w-full rounded-lg py-3 px-2 flex items-center justify-center font-semibold text-sm" style={{ backgroundColor: "#d73a3a20", color: "#d73a3a", border: "1px solid #d73a3a40" }}>
+                              Incipient
+                            </div>
+                            <p className="text-xs" style={{ color: "#1C2027" }}>No or minimal frameworks, policies, or practices are in place.</p>
+                          </div>
+                          <div className="flex flex-col items-center text-center gap-2">
+                            <div className="w-full rounded-lg py-3 px-2 flex items-center justify-center font-semibold text-sm" style={{ backgroundColor: "#f6cc5520", color: "#8a7020", border: "1px solid #f6cc5540" }}>
+                              Nascent
+                            </div>
+                            <p className="text-xs" style={{ color: "#1C2027" }}>Basic frameworks exist but are incomplete or inconsistently applied.</p>
+                          </div>
+                          <div className="flex flex-col items-center text-center gap-2">
+                            <div className="w-full rounded-lg py-3 px-2 flex items-center justify-center font-semibold text-sm" style={{ backgroundColor: "#3675b720", color: "#3675b7", border: "1px solid #3675b740" }}>
+                              Emerging
+                            </div>
+                            <p className="text-xs" style={{ color: "#1C2027" }}>Functional frameworks are in place and increasingly applied in practice.</p>
+                          </div>
+                          <div className="flex flex-col items-center text-center gap-2">
+                            <div className="w-full rounded-lg py-3 px-2 flex items-center justify-center font-semibold text-sm" style={{ backgroundColor: "#37b37f20", color: "#37b37f", border: "1px solid #37b37f40" }}>
+                              Advanced
+                            </div>
+                            <p className="text-xs" style={{ color: "#1C2027" }}>Comprehensive and well-functioning frameworks are fully embedded in practice.</p>
+                          </div>
+                        </div>
                         <p>The PAG-FA benchmarks are not intended to establish cross-country rankings, but rather to provide a baseline and orient countries on their current positions on PAG policies and practices. Applications of a PAG-FA usually produce an analytical report for one country, whose depth and specific focus can depend on the current client engagement.</p>
                         <p>The application allows for the capture of a summary of key country information, as well as documentation, internet references, and relevant consolidated information folders. Teams are encouraged to use this application to provide systematic documentation of their maturity benchmarking exercises and the summary overview of current indicated maturities.{" "}
                           <button
