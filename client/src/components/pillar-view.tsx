@@ -289,7 +289,7 @@ export function PillarView({ pillar }: PillarViewProps) {
                 }}
               />
               <Tooltip content={<CustomTooltip />} />
-              <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "16px" }} />
+              <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "16px", color: "#222222" }} />
               <Bar
                 dataKey="Georgia"
                 fill={COUNTRY_COLORS.Georgia}
@@ -367,7 +367,7 @@ export function PillarView({ pillar }: PillarViewProps) {
                   className="w-3 h-3 rounded-sm"
                   style={{ backgroundColor: MATURITY_COLORS[level] }}
                 />
-                <span className="text-xs text-muted-foreground">{level}</span>
+                <span className="text-xs" style={{ color: "#222222" }}>{level}</span>
               </div>
             ))}
           </div>

@@ -274,7 +274,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                 />
                 <Tooltip content={<CustomRadarTooltip />} />
                 <Legend
-                  wrapperStyle={{ fontSize: "12px" }}
+                  wrapperStyle={{ fontSize: "12px", color: "#222222" }}
                 />
               </RadarChart>
             </ResponsiveContainer>
@@ -307,19 +307,19 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                   tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
                 />
                 <Tooltip content={<CustomBarTooltip />} />
-                <Legend wrapperStyle={{ fontSize: "12px" }} />
+                <Legend wrapperStyle={{ fontSize: "12px", color: "#222222" }} />
                 <Bar
                   dataKey="Advanced"
                   stackId="a"
-                  fill="#059669"
+                  fill="#37b37f"
                   radius={[0, 0, 0, 0]}
                 />
-                <Bar dataKey="Emerging" stackId="a" fill="#2563eb" />
-                <Bar dataKey="Nascent" stackId="a" fill="#d97706" />
+                <Bar dataKey="Emerging" stackId="a" fill="#3675b7" />
+                <Bar dataKey="Nascent" stackId="a" fill="#f6cc55" />
                 <Bar
                   dataKey="Incipient"
                   stackId="a"
-                  fill="#dc2626"
+                  fill="#d73a3a"
                   radius={[0, 4, 4, 0]}
                 />
               </BarChart>
@@ -365,7 +365,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                 tick={{ fontSize: 13, fill: "hsl(var(--muted-foreground))", width: 360 }}
               />
               <Tooltip content={<CustomBarTooltip />} />
-              <Legend wrapperStyle={{ fontSize: "12px" }} />
+              <Legend wrapperStyle={{ fontSize: "12px", color: "#222222" }} />
               <Bar
                 dataKey="Georgia"
                 fill={COUNTRY_COLORS.Georgia}
