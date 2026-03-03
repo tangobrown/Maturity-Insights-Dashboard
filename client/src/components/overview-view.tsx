@@ -145,7 +145,7 @@ function CountrySummaryDialog({
               </h4>
               <p className="text-sm leading-relaxed">
                 {countryName} has an overall average maturity score of{" "}
-                <span className="font-semibold" style={{ color }}>{summary.overallAvg.toFixed(2)}</span>{" "}
+                <span className="font-semibold" style={{ color: "#222222" }}>{summary.overallAvg.toFixed(2)}</span>{" "}
                 out of 4.00, placing it at the <span className="font-semibold">{summary.maturityLabel}</span> level.
                 Across {summary.totalIndicators} indicators, {countryName} achieved{" "}
                 <span className="font-semibold">{summary.advancedCount}</span> Advanced ratings
@@ -166,7 +166,7 @@ function CountrySummaryDialog({
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-sm font-medium">{p.name}</span>
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-semibold" style={{ color }}>{p.score.toFixed(2)}</span>
+                          <span className="text-sm font-semibold" style={{ color: "#222222" }}>{p.score.toFixed(2)}</span>
                           <MaturityBadge level={p.label} size="sm" />
                         </div>
                       </div>
@@ -187,7 +187,7 @@ function CountrySummaryDialog({
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-sm font-medium">{p.name}</span>
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-semibold" style={{ color }}>{p.score.toFixed(2)}</span>
+                          <span className="text-sm font-semibold" style={{ color: "#222222" }}>{p.score.toFixed(2)}</span>
                           <MaturityBadge level={p.label} size="sm" />
                         </div>
                       </div>
