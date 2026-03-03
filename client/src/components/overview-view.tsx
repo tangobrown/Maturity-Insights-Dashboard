@@ -38,6 +38,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import earthIconSrc from "@assets/earth-fill_(1)_1772570199346.png";
 
 interface OverviewViewProps {
   data: DashboardData;
@@ -127,8 +128,9 @@ function CountrySummaryDialog({
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button size="icon" variant="ghost" data-testid={`button-info-${countryKey}`}>
+        <Button variant="ghost" size="sm" className="gap-1.5 px-2 h-7" data-testid={`button-info-${countryKey}`}>
           <Info className="h-4 w-4" style={{ color: "#4345AA" }} />
+          <span className="text-xs font-medium" style={{ color: "#4345AA" }}>Summary</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-2xl max-h-[85vh]">
@@ -334,11 +336,13 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {countryCards.map((c) => (
           <Card key={c.name} data-testid={`card-country-${c.name.toLowerCase()}`}>
-            <CardHeader className="flex flex-row items-center justify-between gap-1 space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                {c.name}
-              </CardTitle>
-              <CountrySummaryDialog countryName={c.name} countryKey={c.key} summaries={summaries} data={data} />
+            <CardHeader className="space-y-0 pb-2">
+              <div className="flex items-center gap-2">
+                <img src={earthIconSrc} alt="" className="h-5 w-5" />
+                <CardTitle className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
+                  {c.name}
+                </CardTitle>
+              </div>
             </CardHeader>
             <CardContent>
               <div className="flex items-baseline gap-2">
@@ -352,6 +356,9 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
               </div>
               <div className="mt-2">
                 <MaturityBadge level={getMaturityLabel(c.score)} size="sm" />
+              </div>
+              <div className="flex justify-end mt-3">
+                <CountrySummaryDialog countryName={c.name} countryKey={c.key} summaries={summaries} data={data} />
               </div>
             </CardContent>
           </Card>
