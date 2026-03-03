@@ -103,7 +103,7 @@ export default function Dashboard() {
                     pillars for Georgia, Kosovo, and Serbia
                   </p>
                 </div>
-                <OverviewView data={data} />
+                <OverviewView data={data} onPillarSelect={setSelectedPillar} />
               </>
             ) : (
               (() => {

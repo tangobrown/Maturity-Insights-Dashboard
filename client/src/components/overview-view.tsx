@@ -30,6 +30,7 @@ import { TrendingUp, Globe, BarChart3, Target } from "lucide-react";
 
 interface OverviewViewProps {
   data: DashboardData;
+  onPillarSelect?: (pillarNumber: string) => void;
 }
 
 function computePillarSummaries(data: DashboardData): PillarSummary[] {
@@ -114,7 +115,7 @@ const CustomBarTooltip = ({ active, payload, label }: any) => {
   return null;
 };
 
-export function OverviewView({ data }: OverviewViewProps) {
+export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
   const summaries = computePillarSummaries(data);
 
   const radarData = summaries.map((s) => ({
@@ -400,7 +401,6 @@ export function OverviewView({ data }: OverviewViewProps) {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="min-w-[50px]">#</TableHead>
                   <TableHead className="min-w-[200px]">Pillar</TableHead>
                   <TableHead className="text-center min-w-[80px]">
                     Indicators
@@ -419,11 +419,15 @@ export function OverviewView({ data }: OverviewViewProps) {
               <TableBody>
                 {summaries.map((s) => (
                   <TableRow key={s.pillarNumber} data-testid={`row-pillar-${s.pillarNumber}`}>
-                    <TableCell className="font-medium text-muted-foreground">
-                      {s.pillarNumber}
-                    </TableCell>
-                    <TableCell className="font-medium">
-                      {s.pillarName}
+                    <TableCell>
+                      <button
+                        className="font-medium text-left cursor-pointer hover:underline"
+                        style={{ color: "#4345AA" }}
+                        onClick={() => onPillarSelect?.(s.pillarNumber)}
+                        data-testid={`link-pillar-${s.pillarNumber}`}
+                      >
+                        {s.pillarNumber}. {s.pillarName}
+                      </button>
                     </TableCell>
                     <TableCell className="text-center">
                       {s.indicatorCount}
@@ -473,7 +477,6 @@ export function OverviewView({ data }: OverviewViewProps) {
                   </TableRow>
                 ))}
                 <TableRow className="bg-muted/30 font-semibold">
-                  <TableCell></TableCell>
                   <TableCell className="font-bold">Overall Average</TableCell>
                   <TableCell className="text-center font-bold">
                     {totalIndicators}
