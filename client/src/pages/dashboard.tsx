@@ -11,8 +11,33 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { OverviewView } from "@/components/overview-view";
 import { PillarView } from "@/components/pillar-view";
 import type { DashboardData } from "@shared/schema";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import logoSrc from "@assets/PIM-PAM_Logo_Transparent_1772526432809.png";
+
+function downloadCSV(data: DashboardData) {
+  const rows: string[][] = [];
+  rows.push(["Pillar", "Indicator", "Georgia", "Kosovo", "Serbia"]);
+  data.pillars.forEach((pillar) => {
+    pillar.indicators.forEach((ind) => {
+      rows.push([
+        pillar.name,
+        ind.indicatorName,
+        ind.countries.georgia.maturity,
+        ind.countries.kosovo.maturity,
+        ind.countries.serbia.maturity,
+      ]);
+    });
+  });
+  const csvContent = rows.map((r) => r.map((cell) => `"${cell.replace(/"/g, '""')}"`).join(",")).join("\n");
+  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "pag_fa_data.csv";
+  link.click();
+  URL.revokeObjectURL(url);
+}
 
 export default function Dashboard() {
   const [selectedPillar, setSelectedPillar] = useState<string>("overview");
@@ -97,64 +122,77 @@ export default function Dashboard() {
           <>
             {selectedPillar === "overview" ? (
               <>
-                <div className="mb-6">
-                  <h2 className="text-xl font-bold">Overview</h2>
-                  <div className="text-sm leading-relaxed mt-2" style={{ color: "#1C2027" }}>
-                    <p>
-                      The PAG-FA (Public Asset Governance Functional Analysis) presents a more detailed benchmarking exercise based on the nine benchmarking questions in InfraGov 2.0 framework. The PAG-FA maturity benchmarking indicators are organized around five pillars and 3 cross-cutting areas.{" "}
-                      {!showFullIntro && (
-                        <button
-                          className="font-medium cursor-pointer hover:underline"
-                          style={{ color: "#4345AA" }}
-                          onClick={() => setShowFullIntro(true)}
-                          data-testid="button-read-more"
-                        >
-                          Read more
-                        </button>
-                      )}
-                    </p>
-                    {showFullIntro && (
-                      <div className="space-y-4 mt-3">
-                        <p className="font-semibold" style={{ color: "#1C2027" }}>Indicators are based on 4 maturity levels:</p>
-                        <div className="grid grid-cols-4 gap-4">
-                          <div className="flex flex-col items-center text-center gap-2">
-                            <div className="w-full rounded-lg py-3 px-2 flex items-center justify-center font-semibold text-sm" style={{ backgroundColor: "#d73a3a20", color: "#d73a3a", border: "1px solid #d73a3a40" }}>
-                              Incipient
-                            </div>
-                            <p className="text-xs" style={{ color: "#1C2027" }}>No or minimal frameworks, policies, or practices are in place.</p>
-                          </div>
-                          <div className="flex flex-col items-center text-center gap-2">
-                            <div className="w-full rounded-lg py-3 px-2 flex items-center justify-center font-semibold text-sm" style={{ backgroundColor: "#f6cc5520", color: "#8a7020", border: "1px solid #f6cc5540" }}>
-                              Nascent
-                            </div>
-                            <p className="text-xs" style={{ color: "#1C2027" }}>Basic frameworks exist but are incomplete or inconsistently applied.</p>
-                          </div>
-                          <div className="flex flex-col items-center text-center gap-2">
-                            <div className="w-full rounded-lg py-3 px-2 flex items-center justify-center font-semibold text-sm" style={{ backgroundColor: "#3675b720", color: "#3675b7", border: "1px solid #3675b740" }}>
-                              Emerging
-                            </div>
-                            <p className="text-xs" style={{ color: "#1C2027" }}>Functional frameworks are in place and increasingly applied in practice.</p>
-                          </div>
-                          <div className="flex flex-col items-center text-center gap-2">
-                            <div className="w-full rounded-lg py-3 px-2 flex items-center justify-center font-semibold text-sm" style={{ backgroundColor: "#37b37f20", color: "#37b37f", border: "1px solid #37b37f40" }}>
-                              Advanced
-                            </div>
-                            <p className="text-xs" style={{ color: "#1C2027" }}>Comprehensive and well-functioning frameworks are fully embedded in practice.</p>
-                          </div>
-                        </div>
-                        <p>The PAG-FA benchmarks are not intended to establish cross-country rankings, but rather to provide a baseline and orient countries on their current positions on PAG policies and practices. Applications of a PAG-FA usually produce an analytical report for one country, whose depth and specific focus can depend on the current client engagement.</p>
-                        <p>The application allows for the capture of a summary of key country information, as well as documentation, internet references, and relevant consolidated information folders. Teams are encouraged to use this application to provide systematic documentation of their maturity benchmarking exercises and the summary overview of current indicated maturities.{" "}
+                <div className="mb-6 grid grid-cols-4 gap-6">
+                  <div className="col-span-3">
+                    <h2 className="text-xl font-bold">Overview</h2>
+                    <div className="text-sm leading-relaxed mt-2" style={{ color: "#1C2027" }}>
+                      <p>
+                        The PAG-FA (Public Asset Governance Functional Analysis) presents a more detailed benchmarking exercise based on the nine benchmarking questions in InfraGov 2.0 framework. The PAG-FA maturity benchmarking indicators are organized around five pillars and 3 cross-cutting areas.{" "}
+                        {!showFullIntro && (
                           <button
                             className="font-medium cursor-pointer hover:underline"
                             style={{ color: "#4345AA" }}
-                            onClick={() => setShowFullIntro(false)}
-                            data-testid="button-read-less"
+                            onClick={() => setShowFullIntro(true)}
+                            data-testid="button-read-more"
                           >
-                            Show less
+                            Read more
                           </button>
-                        </p>
-                      </div>
-                    )}
+                        )}
+                      </p>
+                      {showFullIntro && (
+                        <div className="space-y-4 mt-3">
+                          <p className="font-semibold" style={{ color: "#1C2027" }}>Indicators are based on 4 maturity levels:</p>
+                          <div className="grid grid-cols-4 gap-4">
+                            <div className="flex flex-col items-center text-center gap-2">
+                              <div className="w-full rounded-lg py-3 px-2 flex items-center justify-center font-semibold text-sm" style={{ backgroundColor: "#d73a3a20", color: "#d73a3a", border: "1px solid #d73a3a40" }}>
+                                Incipient
+                              </div>
+                              <p className="text-xs" style={{ color: "#1C2027" }}>No or minimal frameworks, policies, or practices are in place.</p>
+                            </div>
+                            <div className="flex flex-col items-center text-center gap-2">
+                              <div className="w-full rounded-lg py-3 px-2 flex items-center justify-center font-semibold text-sm" style={{ backgroundColor: "#f6cc5520", color: "#8a7020", border: "1px solid #f6cc5540" }}>
+                                Nascent
+                              </div>
+                              <p className="text-xs" style={{ color: "#1C2027" }}>Basic frameworks exist but are incomplete or inconsistently applied.</p>
+                            </div>
+                            <div className="flex flex-col items-center text-center gap-2">
+                              <div className="w-full rounded-lg py-3 px-2 flex items-center justify-center font-semibold text-sm" style={{ backgroundColor: "#3675b720", color: "#3675b7", border: "1px solid #3675b740" }}>
+                                Emerging
+                              </div>
+                              <p className="text-xs" style={{ color: "#1C2027" }}>Functional frameworks are in place and increasingly applied in practice.</p>
+                            </div>
+                            <div className="flex flex-col items-center text-center gap-2">
+                              <div className="w-full rounded-lg py-3 px-2 flex items-center justify-center font-semibold text-sm" style={{ backgroundColor: "#37b37f20", color: "#37b37f", border: "1px solid #37b37f40" }}>
+                                Advanced
+                              </div>
+                              <p className="text-xs" style={{ color: "#1C2027" }}>Comprehensive and well-functioning frameworks are fully embedded in practice.</p>
+                            </div>
+                          </div>
+                          <p>The PAG-FA benchmarks are not intended to establish cross-country rankings, but rather to provide a baseline and orient countries on their current positions on PAG policies and practices. Applications of a PAG-FA usually produce an analytical report for one country, whose depth and specific focus can depend on the current client engagement.</p>
+                          <p>The application allows for the capture of a summary of key country information, as well as documentation, internet references, and relevant consolidated information folders. Teams are encouraged to use this application to provide systematic documentation of their maturity benchmarking exercises and the summary overview of current indicated maturities.{" "}
+                            <button
+                              className="font-medium cursor-pointer hover:underline"
+                              style={{ color: "#4345AA" }}
+                              onClick={() => setShowFullIntro(false)}
+                              data-testid="button-read-less"
+                            >
+                              Show less
+                            </button>
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  <div className="col-span-1 flex items-start justify-end">
+                    <Button
+                      onClick={() => downloadCSV(data)}
+                      className="gap-2"
+                      style={{ backgroundColor: "#4345AA" }}
+                      data-testid="button-download-csv"
+                    >
+                      <Download className="h-4 w-4" />
+                      Download CSV
+                    </Button>
                   </div>
                 </div>
                 <OverviewView data={data} onPillarSelect={setSelectedPillar} />
