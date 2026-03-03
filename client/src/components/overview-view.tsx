@@ -338,10 +338,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
           <ResponsiveContainer width="100%" height={Math.max(300, summaries.length * 60)}>
             <BarChart
               data={summaries.map((s) => ({
-                name:
-                  s.pillarName.length > 25
-                    ? s.pillarName.substring(0, 23) + "..."
-                    : s.pillarName,
+                name: s.pillarName,
                 fullName: s.pillarName,
                 Georgia: s.georgia,
                 Kosovo: s.kosovo,
@@ -358,14 +355,14 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
               <XAxis
                 type="number"
                 domain={[0, 4]}
-                tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
+                tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
                 tickCount={5}
               />
               <YAxis
                 dataKey="name"
                 type="category"
-                width={180}
-                tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
+                width={380}
+                tick={{ fontSize: 13, fill: "hsl(var(--muted-foreground))", width: 360 }}
               />
               <Tooltip content={<CustomBarTooltip />} />
               <Legend wrapperStyle={{ fontSize: "12px" }} />
