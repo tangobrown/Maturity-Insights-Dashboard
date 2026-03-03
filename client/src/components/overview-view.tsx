@@ -267,7 +267,6 @@ function getOverallTotal(
 
 export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
   const [scoreMode, setScoreMode] = useState<"average" | "total">("average");
-  const [pillarChartMode, setPillarChartMode] = useState<"average" | "total">("average");
   const summaries = computePillarSummaries(data);
 
   const radarData = summaries.map((s) => ({
@@ -333,8 +332,37 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
 
   return (
     <div className="space-y-6">
+      <div className="flex justify-end">
+        <div className="flex items-center rounded-lg border overflow-hidden" style={{ borderColor: "#CED3DF" }}>
+          <button
+            className="px-4 py-2 text-sm font-medium transition-colors"
+            style={{
+              backgroundColor: scoreMode === "average" ? "#4345AA" : "transparent",
+              color: scoreMode === "average" ? "#ffffff" : "#222222",
+            }}
+            onClick={() => setScoreMode("average")}
+            data-testid="toggle-global-average"
+          >
+            Average
+          </button>
+          <button
+            className="px-4 py-2 text-sm font-medium transition-colors"
+            style={{
+              backgroundColor: scoreMode === "total" ? "#4345AA" : "transparent",
+              color: scoreMode === "total" ? "#ffffff" : "#222222",
+            }}
+            onClick={() => setScoreMode("total")}
+            data-testid="toggle-global-total"
+          >
+            Total
+          </button>
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {countryCards.map((c) => (
+        {countryCards.map((c) => {
+          const totalScore = getOverallTotal(data, c.key);
+          return (
           <Card key={c.name} data-testid={`card-country-${c.name.toLowerCase()}`}>
             <CardHeader className="space-y-0 pb-2">
               <div className="flex flex-col items-start gap-1">
@@ -350,17 +378,22 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                   className="text-3xl font-bold"
                   style={{ color: "#4345AA" }}
                 >
-                  {c.score.toFixed(2)}
+                  {scoreMode === "average" ? c.score.toFixed(2) : totalScore}
                 </span>
-                <span className="text-sm text-muted-foreground">/ 4.00</span>
+                {scoreMode === "average" && <span className="text-sm text-muted-foreground">/ 4.00</span>}
               </div>
               <div className="flex items-center justify-between mt-2">
-                <MaturityBadge level={getMaturityLabel(c.score)} size="sm" />
+                {scoreMode === "average" ? (
+                  <MaturityBadge level={getMaturityLabel(c.score)} size="sm" />
+                ) : (
+                  <span />
+                )}
                 <CountrySummaryDialog countryName={c.name} countryKey={c.key} summaries={summaries} data={data} />
               </div>
             </CardContent>
           </Card>
-        ))}
+          );
+        })}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -467,34 +500,10 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
       </div>
 
       <Card data-testid="card-pillar-comparison">
-        <CardHeader className="flex flex-row items-center justify-between space-y-0">
+        <CardHeader>
           <CardTitle className="text-lg font-semibold">
             Pillar-by-Pillar Comparison
           </CardTitle>
-          <div className="flex items-center rounded-lg border overflow-hidden" style={{ borderColor: "#CED3DF" }}>
-            <button
-              className="px-3 py-1.5 text-sm font-medium transition-colors"
-              style={{
-                backgroundColor: pillarChartMode === "average" ? "#4345AA" : "transparent",
-                color: pillarChartMode === "average" ? "#ffffff" : "#222222",
-              }}
-              onClick={() => setPillarChartMode("average")}
-              data-testid="toggle-pillar-average"
-            >
-              Average
-            </button>
-            <button
-              className="px-3 py-1.5 text-sm font-medium transition-colors"
-              style={{
-                backgroundColor: pillarChartMode === "total" ? "#4345AA" : "transparent",
-                color: pillarChartMode === "total" ? "#ffffff" : "#222222",
-              }}
-              onClick={() => setPillarChartMode("total")}
-              data-testid="toggle-pillar-total"
-            >
-              Total
-            </button>
-          </div>
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={Math.max(350, summaries.length * 80)}>
@@ -508,9 +517,9 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                 return {
                   name: s.pillarName,
                   fullName: s.pillarName,
-                  Georgia: pillarChartMode === "average" ? s.georgia : gTotal,
-                  Kosovo: pillarChartMode === "average" ? s.kosovo : kTotal,
-                  Serbia: pillarChartMode === "average" ? s.serbia : sTotal,
+                  Georgia: scoreMode === "average" ? s.georgia : gTotal,
+                  Kosovo: scoreMode === "average" ? s.kosovo : kTotal,
+                  Serbia: scoreMode === "average" ? s.serbia : sTotal,
                 };
               })}
               layout="vertical"
@@ -523,7 +532,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
               />
               <XAxis
                 type="number"
-                domain={pillarChartMode === "average" ? [0, 4] : [0, "auto"]}
+                domain={scoreMode === "average" ? [0, 4] : [0, "auto"]}
                 tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
                 tickCount={5}
               />
@@ -559,32 +568,8 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
       </Card>
 
       <Card data-testid="card-overview-table">
-        <CardHeader className="flex flex-row items-center justify-between space-y-0">
+        <CardHeader>
           <CardTitle className="text-lg font-semibold">Summary Table</CardTitle>
-          <div className="flex items-center rounded-lg border overflow-hidden" style={{ borderColor: "#CED3DF" }}>
-            <button
-              className="px-3 py-1.5 text-sm font-medium transition-colors"
-              style={{
-                backgroundColor: scoreMode === "average" ? "#4345AA" : "transparent",
-                color: scoreMode === "average" ? "#ffffff" : "#222222",
-              }}
-              onClick={() => setScoreMode("average")}
-              data-testid="toggle-average"
-            >
-              Average
-            </button>
-            <button
-              className="px-3 py-1.5 text-sm font-medium transition-colors"
-              style={{
-                backgroundColor: scoreMode === "total" ? "#4345AA" : "transparent",
-                color: scoreMode === "total" ? "#ffffff" : "#222222",
-              }}
-              onClick={() => setScoreMode("total")}
-              data-testid="toggle-total"
-            >
-              Total
-            </button>
-          </div>
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
