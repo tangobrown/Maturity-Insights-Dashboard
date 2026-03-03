@@ -86,17 +86,28 @@ function generateCountrySummary(
   const overallAvg = getOverallAverage(summaries, countryKey);
   const maturityLabel = getMaturityLabel(overallAvg);
 
-  const pillarScores = summaries.map((s) => ({
-    name: s.pillarName,
-    score: s[countryKey],
-    label: getMaturityLabel(s[countryKey]),
-  }));
+  const pillarScores = summaries.map((s) => {
+    const pillarData = data.pillars.find((p) => p.number === s.pillarNumber);
+    const indicatorCount = pillarData ? pillarData.indicators.length : 0;
+    const total = pillarData
+      ? pillarData.indicators.reduce((sum, ind) => sum + (MATURITY_NUMERIC[ind.countries[countryKey].maturity] || 0), 0)
+      : 0;
+    return {
+      name: s.pillarName,
+      score: s[countryKey],
+      total,
+      maxTotal: indicatorCount * 4,
+      label: getMaturityLabel(s[countryKey]),
+    };
+  });
 
   const sorted = [...pillarScores].sort((a, b) => b.score - a.score);
   const strengths = sorted.filter((p) => p.score >= 2.5).slice(0, 3);
   const weaknesses = sorted.filter((p) => p.score < 2.5).sort((a, b) => a.score - b.score).slice(0, 3);
 
   const totalIndicators = data.pillars.reduce((sum, p) => sum + p.indicators.length, 0);
+  const overallTotal = getOverallTotal(data, countryKey);
+  const maxOverallTotal = totalIndicators * 4;
   const advancedCount = data.pillars.reduce((sum, p) =>
     sum + p.indicators.filter((ind) => {
       const m = ind.countries[countryKey].maturity;
@@ -108,7 +119,7 @@ function generateCountrySummary(
       return m === "Incipient";
     }).length, 0);
 
-  return { overallAvg, maturityLabel, strengths, weaknesses, totalIndicators, advancedCount, incipientCount };
+  return { overallAvg, maturityLabel, strengths, weaknesses, totalIndicators, overallTotal, maxOverallTotal, advancedCount, incipientCount };
 }
 
 function CountrySummaryDialog({
@@ -116,11 +127,13 @@ function CountrySummaryDialog({
   countryKey,
   summaries,
   data,
+  scoreMode,
 }: {
   countryName: string;
   countryKey: "georgia" | "kosovo" | "serbia";
   summaries: PillarSummary[];
   data: DashboardData;
+  scoreMode: "average" | "total";
 }) {
   const summary = generateCountrySummary(countryKey, summaries, data);
   const color = COUNTRY_COLORS[countryName as keyof typeof COUNTRY_COLORS];
@@ -146,9 +159,19 @@ function CountrySummaryDialog({
                 Overall Assessment
               </h4>
               <p className="text-sm leading-relaxed">
-                {countryName} has an overall average maturity score of{" "}
-                <span className="font-semibold" style={{ color: "#222222" }}>{summary.overallAvg.toFixed(2)}</span>{" "}
-                out of 4.00, placing it at the <span className="font-semibold">{summary.maturityLabel}</span> level.
+                {scoreMode === "average" ? (
+                  <>
+                    {countryName} has an overall average maturity score of{" "}
+                    <span className="font-semibold" style={{ color: "#222222" }}>{summary.overallAvg.toFixed(2)}</span>{" "}
+                    out of 4.00, placing it at the <span className="font-semibold">{summary.maturityLabel}</span> level.
+                  </>
+                ) : (
+                  <>
+                    {countryName} has an overall total score of{" "}
+                    <span className="font-semibold" style={{ color: "#222222" }}>{summary.overallTotal}</span>{" "}
+                    out of {summary.maxOverallTotal}.
+                  </>
+                )}{" "}
                 Across {summary.totalIndicators} indicators, {countryName} achieved{" "}
                 <span className="font-semibold">{summary.advancedCount}</span> Advanced ratings
                 {summary.incipientCount > 0 && (
@@ -168,8 +191,10 @@ function CountrySummaryDialog({
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-sm font-medium">{p.name}</span>
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-semibold" style={{ color: "#222222" }}>{p.score.toFixed(2)}</span>
-                          <MaturityBadge level={p.label} size="sm" />
+                          <span className="text-sm font-semibold" style={{ color: "#222222" }}>
+                            {scoreMode === "average" ? p.score.toFixed(2) : p.total} / {scoreMode === "average" ? "4.00" : p.maxTotal}
+                          </span>
+                          {scoreMode === "average" && <MaturityBadge level={p.label} size="sm" />}
                         </div>
                       </div>
                     </div>
@@ -189,8 +214,10 @@ function CountrySummaryDialog({
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-sm font-medium">{p.name}</span>
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-semibold" style={{ color: "#222222" }}>{p.score.toFixed(2)}</span>
-                          <MaturityBadge level={p.label} size="sm" />
+                          <span className="text-sm font-semibold" style={{ color: "#222222" }}>
+                            {scoreMode === "average" ? p.score.toFixed(2) : p.total} / {scoreMode === "average" ? "4.00" : p.maxTotal}
+                          </span>
+                          {scoreMode === "average" && <MaturityBadge level={p.label} size="sm" />}
                         </div>
                       </div>
                     </div>
@@ -392,7 +419,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                 ) : (
                   <span />
                 )}
-                <CountrySummaryDialog countryName={c.name} countryKey={c.key} summaries={summaries} data={data} />
+                <CountrySummaryDialog countryName={c.name} countryKey={c.key} summaries={summaries} data={data} scoreMode={scoreMode} />
               </div>
             </CardContent>
           </Card>
