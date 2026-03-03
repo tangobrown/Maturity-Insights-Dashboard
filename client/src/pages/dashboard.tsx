@@ -105,7 +105,7 @@ export default function Dashboard() {
                       value={pillar.number}
                       data-testid={`option-pillar-${pillar.number}`}
                     >
-                      {pillar.number}. {pillar.name}
+                      {pillar.name}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -206,11 +206,14 @@ export default function Dashboard() {
                 return (
                   <>
                     <div className="mb-6">
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="text-sm font-medium text-muted-foreground">
-                          Pillar {pillar.number}
-                        </span>
-                      </div>
+                      <button
+                        className="text-sm font-medium cursor-pointer hover:underline mb-2"
+                        style={{ color: "#4345AA" }}
+                        onClick={() => setSelectedPillar("overview")}
+                        data-testid="link-back-overview"
+                      >
+                        ← Back to overview
+                      </button>
                       <h2 className="text-xl font-bold">{pillar.name}</h2>
                       <p className="text-sm text-muted-foreground mt-1">
                         {pillar.indicators.length} indicators assessed across 3
