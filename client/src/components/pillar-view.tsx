@@ -254,7 +254,7 @@ export function PillarView({ pillar }: PillarViewProps) {
             <CardContent>
               <div className="flex items-baseline gap-2">
                 <span
-                  className="text-3xl font-bold"
+                  className="text-5xl font-bold"
                   style={{ color: "#4345AA" }}
                 >
                   {scoreMode === "average" ? countryAvg[c.key].toFixed(2) : countryTotal[c.key]}

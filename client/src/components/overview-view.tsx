@@ -402,7 +402,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
             <CardContent>
               <div className="flex items-baseline gap-2">
                 <span
-                  className="text-3xl font-bold"
+                  className="text-5xl font-bold"
                   style={{ color: "#4345AA" }}
                 >
                   {scoreMode === "average" ? c.score.toFixed(2) : totalScore}
