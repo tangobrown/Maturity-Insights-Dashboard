@@ -215,7 +215,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
           </CardHeader>
           <CardContent>
             <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-bold text-foreground">
+              <span className="text-3xl font-bold" style={{ color: "#4345AA" }}>
                 {totalIndicators}
               </span>
               <span className="text-sm text-muted-foreground">
