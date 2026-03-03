@@ -259,7 +259,11 @@ export function PillarView({ pillar }: PillarViewProps) {
                 >
                   {scoreMode === "average" ? countryAvg[c.key].toFixed(2) : countryTotal[c.key]}
                 </span>
-                {scoreMode === "average" && <span className="text-sm text-muted-foreground">/ 4.00</span>}
+                {scoreMode === "average" ? (
+                  <span className="text-sm text-muted-foreground">/ 4.00</span>
+                ) : (
+                  <span className="text-sm text-muted-foreground">/ {pillar.indicators.length * 4}</span>
+                )}
               </div>
               <div className="mt-2">
                 {scoreMode === "average" ? (

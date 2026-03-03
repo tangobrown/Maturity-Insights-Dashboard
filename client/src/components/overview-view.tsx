@@ -380,7 +380,11 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                 >
                   {scoreMode === "average" ? c.score.toFixed(2) : totalScore}
                 </span>
-                {scoreMode === "average" && <span className="text-sm text-muted-foreground">/ 4.00</span>}
+                {scoreMode === "average" ? (
+                  <span className="text-sm text-muted-foreground">/ 4.00</span>
+                ) : (
+                  <span className="text-sm text-muted-foreground">/ {totalIndicators * 4}</span>
+                )}
               </div>
               <div className="flex items-center justify-between mt-2">
                 {scoreMode === "average" ? (
