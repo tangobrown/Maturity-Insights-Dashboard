@@ -52,8 +52,8 @@ function truncateText(text: string, maxLength: number): string {
 const CustomTooltip = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-card border border-card-border rounded-md p-3 shadow-md max-w-xs">
-        <p className="font-semibold text-xs text-foreground mb-1">{label}</p>
+      <div className="rounded-md p-3 shadow-md border max-w-xs" style={{ backgroundColor: "#ffffff", borderColor: "#e5e5e5" }}>
+        <p className="font-semibold text-xs mb-1" style={{ color: "#1C2027" }}>{label}</p>
         {payload.map((entry: any, index: number) => (
           <p key={index} className="text-xs" style={{ color: entry.color }}>
             {entry.name}: {entry.value} ({getMaturityLabel(entry.value)})

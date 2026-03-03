@@ -83,8 +83,8 @@ function getMaturityLabel(score: number): string {
 const CustomRadarTooltip = ({ active, payload }: any) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-card border border-card-border rounded-md p-3 shadow-md">
-        <p className="font-semibold text-sm text-foreground mb-1">
+      <div className="rounded-md p-3 shadow-md border" style={{ backgroundColor: "#ffffff", borderColor: "#e5e5e5" }}>
+        <p className="font-semibold text-sm mb-1" style={{ color: "#1C2027" }}>
           {payload[0]?.payload?.pillar}
         </p>
         {payload.map((entry: any, index: number) => (
@@ -101,8 +101,8 @@ const CustomRadarTooltip = ({ active, payload }: any) => {
 const CustomBarTooltip = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-card border border-card-border rounded-md p-3 shadow-md">
-        <p className="font-semibold text-sm text-foreground mb-1">{label}</p>
+      <div className="rounded-md p-3 shadow-md border" style={{ backgroundColor: "#ffffff", borderColor: "#e5e5e5" }}>
+        <p className="font-semibold text-sm mb-1" style={{ color: "#1C2027" }}>{label}</p>
         {payload.map((entry: any, index: number) => (
           <p key={index} className="text-xs" style={{ color: entry.color }}>
             {entry.name}: {entry.value.toFixed(2)}

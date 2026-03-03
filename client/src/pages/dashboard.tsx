@@ -11,7 +11,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { OverviewView } from "@/components/overview-view";
 import { PillarView } from "@/components/pillar-view";
 import type { DashboardData } from "@shared/schema";
-import { Shield, AlertTriangle } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
+import logoSrc from "@assets/PIM-PAM_Logo_Transparent_1772526432809.png";
 
 export default function Dashboard() {
   const [selectedPillar, setSelectedPillar] = useState<string>("overview");
@@ -37,18 +38,21 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b bg-card/50 backdrop-blur-sm sticky top-0 z-50">
+      <header className="border-b sticky top-0 z-50" style={{ backgroundColor: "#1C2027" }}>
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-4 h-16">
             <div className="flex items-center gap-3">
-              <div className="flex items-center justify-center w-9 h-9 rounded-md bg-primary text-primary-foreground">
-                <Shield className="h-5 w-5" />
-              </div>
+              <img
+                src={logoSrc}
+                alt="PIM-PAM Logo"
+                className="h-10 w-auto"
+                data-testid="img-logo"
+              />
               <div>
-                <h1 className="text-base font-bold tracking-tight">
+                <h1 className="text-base font-bold tracking-tight text-white">
                   Public Asset Governance
                 </h1>
-                <p className="text-xs text-muted-foreground hidden sm:block">
+                <p className="text-xs text-gray-400 hidden sm:block">
                   Maturity Level Dashboard
                 </p>
               </div>
@@ -60,7 +64,7 @@ export default function Dashboard() {
                 onValueChange={setSelectedPillar}
               >
                 <SelectTrigger
-                  className="w-[280px]"
+                  className="w-[280px] bg-white/10 border-white/20 text-white"
                   data-testid="select-pillar-filter"
                 >
                   <SelectValue placeholder="Select a view" />
