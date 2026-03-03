@@ -265,11 +265,11 @@ export function PillarView({ pillar }: PillarViewProps) {
               <YAxis
                 dataKey="name"
                 type="category"
-                width={420}
+                width={280}
                 tick={{
                   fontSize: 13,
                   fill: "hsl(var(--muted-foreground))",
-                  width: 400,
+                  width: 260,
                 }}
               />
               <Tooltip content={<CustomTooltip />} />

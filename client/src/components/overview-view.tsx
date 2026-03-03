@@ -407,8 +407,8 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
               <YAxis
                 dataKey="name"
                 type="category"
-                width={380}
-                tick={{ fontSize: 13, fill: "hsl(var(--muted-foreground))", width: 360 }}
+                width={280}
+                tick={{ fontSize: 13, fill: "hsl(var(--muted-foreground))", width: 260 }}
               />
               <Tooltip content={<CustomBarTooltip />} />
               <Legend wrapperStyle={{ fontSize: "12px" }} formatter={(value: string) => <span style={{ color: "#222222" }}>{value}</span>} />
