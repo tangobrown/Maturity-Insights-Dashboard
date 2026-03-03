@@ -374,8 +374,9 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
           </div>
         </CardHeader>
         <CardContent>
-          <ResponsiveContainer width="100%" height={Math.max(300, summaries.length * 60)}>
+          <ResponsiveContainer width="100%" height={Math.max(350, summaries.length * 80)}>
             <BarChart
+              barCategoryGap="20%"
               data={summaries.map((s) => {
                 const pillarData = data.pillars.find(p => p.number === s.pillarNumber);
                 const gTotal = pillarData ? pillarData.indicators.reduce((sum, ind) => sum + (MATURITY_NUMERIC[ind.countries.georgia.maturity] || 0), 0) : 0;
