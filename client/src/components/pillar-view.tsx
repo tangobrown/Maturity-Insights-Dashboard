@@ -317,22 +317,37 @@ export function PillarView({ pillar }: PillarViewProps) {
                       </p>
                     </TableCell>
                     <TableCell className="text-center">
-                      <MaturityBadge
-                        level={ind.countries.georgia.maturity}
-                        size="sm"
-                      />
+                      <div className="flex flex-col items-center gap-1">
+                        <span className="text-sm font-semibold" style={{ color: "#222222" }}>
+                          {MATURITY_NUMERIC[ind.countries.georgia.maturity] || 0} / 4
+                        </span>
+                        <MaturityBadge
+                          level={ind.countries.georgia.maturity}
+                          size="sm"
+                        />
+                      </div>
                     </TableCell>
                     <TableCell className="text-center">
-                      <MaturityBadge
-                        level={ind.countries.kosovo.maturity}
-                        size="sm"
-                      />
+                      <div className="flex flex-col items-center gap-1">
+                        <span className="text-sm font-semibold" style={{ color: "#222222" }}>
+                          {MATURITY_NUMERIC[ind.countries.kosovo.maturity] || 0} / 4
+                        </span>
+                        <MaturityBadge
+                          level={ind.countries.kosovo.maturity}
+                          size="sm"
+                        />
+                      </div>
                     </TableCell>
                     <TableCell className="text-center">
-                      <MaturityBadge
-                        level={ind.countries.serbia.maturity}
-                        size="sm"
-                      />
+                      <div className="flex flex-col items-center gap-1">
+                        <span className="text-sm font-semibold" style={{ color: "#222222" }}>
+                          {MATURITY_NUMERIC[ind.countries.serbia.maturity] || 0} / 4
+                        </span>
+                        <MaturityBadge
+                          level={ind.countries.serbia.maturity}
+                          size="sm"
+                        />
+                      </div>
                     </TableCell>
                     <TableCell className="text-center">
                       <IndicatorDetailDialog indicator={ind} />
