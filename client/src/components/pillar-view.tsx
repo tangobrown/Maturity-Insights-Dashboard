@@ -167,6 +167,8 @@ function IndicatorDetailDialog({ indicator }: { indicator: Indicator }) {
 
 
 export function PillarView({ pillar }: PillarViewProps) {
+  const [scoreMode, setScoreMode] = useState<"average" | "total">("average");
+
   const barData = pillar.indicators.map((ind) => ({
     name: ind.indicatorName,
     fullName: ind.indicatorName,
@@ -197,8 +199,41 @@ export function PillarView({ pillar }: PillarViewProps) {
       ) / count,
   };
 
+  const countryTotal = {
+    georgia: pillar.indicators.reduce((sum, ind) => sum + (MATURITY_NUMERIC[ind.countries.georgia.maturity] || 0), 0),
+    kosovo: pillar.indicators.reduce((sum, ind) => sum + (MATURITY_NUMERIC[ind.countries.kosovo.maturity] || 0), 0),
+    serbia: pillar.indicators.reduce((sum, ind) => sum + (MATURITY_NUMERIC[ind.countries.serbia.maturity] || 0), 0),
+  };
+
   return (
     <div className="space-y-6">
+      <div className="flex justify-end">
+        <div className="flex items-center rounded-lg border overflow-hidden" style={{ borderColor: "#CED3DF" }}>
+          <button
+            className="px-4 py-2 text-sm font-medium transition-colors"
+            style={{
+              backgroundColor: scoreMode === "average" ? "#4345AA" : "transparent",
+              color: scoreMode === "average" ? "#ffffff" : "#222222",
+            }}
+            onClick={() => setScoreMode("average")}
+            data-testid="toggle-pillar-global-average"
+          >
+            Average
+          </button>
+          <button
+            className="px-4 py-2 text-sm font-medium transition-colors"
+            style={{
+              backgroundColor: scoreMode === "total" ? "#4345AA" : "transparent",
+              color: scoreMode === "total" ? "#ffffff" : "#222222",
+            }}
+            onClick={() => setScoreMode("total")}
+            data-testid="toggle-pillar-global-total"
+          >
+            Total
+          </button>
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {(
           [
@@ -222,15 +257,19 @@ export function PillarView({ pillar }: PillarViewProps) {
                   className="text-3xl font-bold"
                   style={{ color: "#4345AA" }}
                 >
-                  {countryAvg[c.key].toFixed(2)}
+                  {scoreMode === "average" ? countryAvg[c.key].toFixed(2) : countryTotal[c.key]}
                 </span>
-                <span className="text-sm text-muted-foreground">/ 4.00</span>
+                {scoreMode === "average" && <span className="text-sm text-muted-foreground">/ 4.00</span>}
               </div>
               <div className="mt-2">
-                <MaturityBadge
-                  level={getMaturityLabel(countryAvg[c.key])}
-                  size="sm"
-                />
+                {scoreMode === "average" ? (
+                  <MaturityBadge
+                    level={getMaturityLabel(countryAvg[c.key])}
+                    size="sm"
+                  />
+                ) : (
+                  <span />
+                )}
               </div>
             </CardContent>
           </Card>
