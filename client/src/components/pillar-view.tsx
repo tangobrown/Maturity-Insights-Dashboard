@@ -49,11 +49,12 @@ function truncateText(text: string, maxLength: number): string {
   return text.substring(0, maxLength) + "...";
 }
 
-const CustomTooltip = ({ active, payload, label }: any) => {
+const CustomTooltip = ({ active, payload }: any) => {
   if (active && payload && payload.length) {
+    const fullName = payload[0]?.payload?.fullName;
     return (
-      <div className="rounded-md p-3 shadow-md border max-w-xs" style={{ backgroundColor: "#ffffff", borderColor: "#e5e5e5" }}>
-        <p className="font-semibold text-xs mb-1" style={{ color: "#1C2027" }}>{label}</p>
+      <div className="rounded-md p-3 shadow-md border max-w-sm" style={{ backgroundColor: "#ffffff", borderColor: "#e5e5e5" }}>
+        <p className="font-semibold text-xs mb-1 leading-snug" style={{ color: "#1C2027" }}>{fullName}</p>
         {payload.map((entry: any, index: number) => (
           <p key={index} className="text-xs" style={{ color: entry.color }}>
             {entry.name}: {entry.value} ({getMaturityLabel(entry.value)})
@@ -183,7 +184,7 @@ function HeatmapCell({ maturity }: { maturity: string }) {
 
 export function PillarView({ pillar }: PillarViewProps) {
   const barData = pillar.indicators.map((ind) => ({
-    name: `#${ind.indicatorNumber}`,
+    name: truncateText(ind.indicatorName, 50),
     fullName: ind.indicatorName,
     Georgia: MATURITY_NUMERIC[ind.countries.georgia.maturity] || 0,
     Kosovo: MATURITY_NUMERIC[ind.countries.kosovo.maturity] || 0,
@@ -262,11 +263,11 @@ export function PillarView({ pillar }: PillarViewProps) {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <ResponsiveContainer width="100%" height={Math.max(300, pillar.indicators.length * 55)}>
+          <ResponsiveContainer width="100%" height={Math.max(350, pillar.indicators.length * 60 + 50)}>
             <BarChart
               data={barData}
               layout="vertical"
-              margin={{ left: 10, right: 20 }}
+              margin={{ left: 10, right: 20, bottom: 30 }}
             >
               <CartesianGrid
                 strokeDasharray="3 3"
@@ -281,24 +282,18 @@ export function PillarView({ pillar }: PillarViewProps) {
                   fill: "hsl(var(--muted-foreground))",
                 }}
                 tickCount={5}
-                label={{
-                  value: "Maturity Level",
-                  position: "bottom",
-                  fontSize: 11,
-                  fill: "hsl(var(--muted-foreground))",
-                }}
               />
               <YAxis
                 dataKey="name"
                 type="category"
-                width={50}
+                width={320}
                 tick={{
                   fontSize: 11,
                   fill: "hsl(var(--muted-foreground))",
                 }}
               />
               <Tooltip content={<CustomTooltip />} />
-              <Legend wrapperStyle={{ fontSize: "12px" }} />
+              <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "16px" }} />
               <Bar
                 dataKey="Georgia"
                 fill={COUNTRY_COLORS.Georgia}
@@ -331,22 +326,19 @@ export function PillarView({ pillar }: PillarViewProps) {
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="w-full">
               <thead>
                 <tr>
-                  <th className="text-left py-2 px-2 text-muted-foreground font-medium text-xs w-12">
-                    #
-                  </th>
-                  <th className="text-left py-2 px-2 text-muted-foreground font-medium text-xs">
+                  <th className="text-left py-2 px-2 text-muted-foreground font-medium text-sm">
                     Indicator
                   </th>
-                  <th className="text-center py-2 px-2 text-muted-foreground font-medium text-xs w-24">
+                  <th className="text-center py-2 px-2 text-muted-foreground font-medium text-sm w-24">
                     Georgia
                   </th>
-                  <th className="text-center py-2 px-2 text-muted-foreground font-medium text-xs w-24">
+                  <th className="text-center py-2 px-2 text-muted-foreground font-medium text-sm w-24">
                     Kosovo
                   </th>
-                  <th className="text-center py-2 px-2 text-muted-foreground font-medium text-xs w-24">
+                  <th className="text-center py-2 px-2 text-muted-foreground font-medium text-sm w-24">
                     Serbia
                   </th>
                 </tr>
@@ -354,10 +346,7 @@ export function PillarView({ pillar }: PillarViewProps) {
               <tbody>
                 {pillar.indicators.map((ind) => (
                   <tr key={ind.indicatorNumber} className="border-t border-border/50">
-                    <td className="py-2 px-2 text-muted-foreground text-xs">
-                      {ind.indicatorNumber}
-                    </td>
-                    <td className="py-2 px-2 text-xs">
+                    <td className="py-2 px-2 text-sm">
                       {truncateText(ind.indicatorName, 80)}
                     </td>
                     <td className="py-1 px-2">
@@ -401,7 +390,6 @@ export function PillarView({ pillar }: PillarViewProps) {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-12">#</TableHead>
                   <TableHead className="min-w-[250px]">Indicator</TableHead>
                   <TableHead className="text-center min-w-[120px]">
                     Georgia
@@ -421,9 +409,6 @@ export function PillarView({ pillar }: PillarViewProps) {
                     key={ind.indicatorNumber}
                     data-testid={`row-indicator-${ind.indicatorNumber}`}
                   >
-                    <TableCell className="font-medium text-muted-foreground">
-                      {ind.indicatorNumber}
-                    </TableCell>
                     <TableCell>
                       <p className="text-sm leading-relaxed">
                         {truncateText(ind.indicatorName, 120)}
