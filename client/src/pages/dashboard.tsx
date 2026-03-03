@@ -144,25 +144,25 @@ export default function Dashboard() {
                           <p className="font-semibold" style={{ color: "#1C2027" }}>Indicators are based on 4 maturity levels:</p>
                           <div className="grid grid-cols-4 gap-4">
                             <div className="flex flex-col items-center text-center gap-2">
-                              <div className="w-full rounded-lg py-3 px-2 flex items-center justify-center font-semibold text-sm" style={{ backgroundColor: "#d73a3a20", color: "#d73a3a", border: "1px solid #d73a3a40" }}>
+                              <div className="w-full rounded-lg py-3 px-2 flex items-center justify-center font-semibold text-sm" style={{ backgroundColor: "#D5585820", color: "#D55858", border: "1px solid #D5585840" }}>
                                 Incipient
                               </div>
                               <p className="text-xs" style={{ color: "#1C2027" }}>No or minimal frameworks, policies, or practices are in place.</p>
                             </div>
                             <div className="flex flex-col items-center text-center gap-2">
-                              <div className="w-full rounded-lg py-3 px-2 flex items-center justify-center font-semibold text-sm" style={{ backgroundColor: "#f6cc5520", color: "#8a7020", border: "1px solid #f6cc5540" }}>
+                              <div className="w-full rounded-lg py-3 px-2 flex items-center justify-center font-semibold text-sm" style={{ backgroundColor: "#DD8A4A20", color: "#DD8A4A", border: "1px solid #DD8A4A40" }}>
                                 Nascent
                               </div>
                               <p className="text-xs" style={{ color: "#1C2027" }}>Basic frameworks exist but are incomplete or inconsistently applied.</p>
                             </div>
                             <div className="flex flex-col items-center text-center gap-2">
-                              <div className="w-full rounded-lg py-3 px-2 flex items-center justify-center font-semibold text-sm" style={{ backgroundColor: "#3675b720", color: "#3675b7", border: "1px solid #3675b740" }}>
+                              <div className="w-full rounded-lg py-3 px-2 flex items-center justify-center font-semibold text-sm" style={{ backgroundColor: "#D4C75120", color: "#D4C751", border: "1px solid #D4C75140" }}>
                                 Emerging
                               </div>
                               <p className="text-xs" style={{ color: "#1C2027" }}>Functional frameworks are in place and increasingly applied in practice.</p>
                             </div>
                             <div className="flex flex-col items-center text-center gap-2">
-                              <div className="w-full rounded-lg py-3 px-2 flex items-center justify-center font-semibold text-sm" style={{ backgroundColor: "#37b37f20", color: "#37b37f", border: "1px solid #37b37f40" }}>
+                              <div className="w-full rounded-lg py-3 px-2 flex items-center justify-center font-semibold text-sm" style={{ backgroundColor: "#78B86020", color: "#78B860", border: "1px solid #78B86040" }}>
                                 Advanced
                               </div>
                               <p className="text-xs" style={{ color: "#1C2027" }}>Comprehensive and well-functioning frameworks are fully embedded in practice.</p>

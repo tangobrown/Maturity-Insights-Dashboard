@@ -1,18 +1,18 @@
 export const MATURITY_COLORS: Record<string, string> = {
-  "Advanced": "#37b37f",
-  "Emerging": "#3675b7",
-  "Intermediate": "#3675b7",
-  "Nascent": "#f6cc55",
-  "Incipient": "#d73a3a",
+  "Advanced": "#78B860",
+  "Emerging": "#D4C751",
+  "Intermediate": "#D4C751",
+  "Nascent": "#DD8A4A",
+  "Incipient": "#D55858",
   "N/A": "#94a3b8",
 };
 
 export const MATURITY_BG_COLORS: Record<string, string> = {
-  "Advanced": "bg-[#37b37f]/15 text-[#2a8a62]",
-  "Emerging": "bg-[#3675b7]/15 text-[#2b5d94]",
-  "Intermediate": "bg-[#3675b7]/15 text-[#2b5d94]",
-  "Nascent": "bg-[#f6cc55]/20 text-[#8a7020]",
-  "Incipient": "bg-[#d73a3a]/15 text-[#a82d2d]",
+  "Advanced": "bg-[#78B860]/15 text-[#5a8a48]",
+  "Emerging": "bg-[#D4C751]/20 text-[#8a7020]",
+  "Intermediate": "bg-[#D4C751]/20 text-[#8a7020]",
+  "Nascent": "bg-[#DD8A4A]/15 text-[#a5663a]",
+  "Incipient": "bg-[#D55858]/15 text-[#a82d2d]",
   "N/A": "bg-gray-100 text-gray-600",
 };
 
