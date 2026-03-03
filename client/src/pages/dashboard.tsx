@@ -228,6 +228,24 @@ export default function Dashboard() {
           </>
         ) : null}
       </main>
+
+      <footer style={{ backgroundColor: "#1C2027", padding: "50px 0" }}>
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <p className="text-sm" style={{ color: "#ffffff" }}>
+            Brought to you by{" "}
+            <a
+              href="https://pim-pam.net"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:opacity-80"
+              style={{ color: "#ffffff" }}
+              data-testid="link-pim-pam"
+            >
+              PIM-PAM.net
+            </a>
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }
