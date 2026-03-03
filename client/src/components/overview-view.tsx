@@ -482,7 +482,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                     <div className="flex flex-col items-center gap-1">
                       <span
                         className="font-bold"
-                        style={{ color: COUNTRY_COLORS.Georgia }}
+                        style={{ color: "#222222" }}
                       >
                         {georgiaOverall.toFixed(2)}
                       </span>
@@ -496,7 +496,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                     <div className="flex flex-col items-center gap-1">
                       <span
                         className="font-bold"
-                        style={{ color: COUNTRY_COLORS.Kosovo }}
+                        style={{ color: "#222222" }}
                       >
                         {kosovoOverall.toFixed(2)}
                       </span>
@@ -510,7 +510,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                     <div className="flex flex-col items-center gap-1">
                       <span
                         className="font-bold"
-                        style={{ color: COUNTRY_COLORS.Serbia }}
+                        style={{ color: "#222222" }}
                       >
                         {serbiaOverall.toFixed(2)}
                       </span>
