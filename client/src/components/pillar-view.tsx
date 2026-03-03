@@ -289,7 +289,7 @@ export function PillarView({ pillar }: PillarViewProps) {
                 }}
               />
               <Tooltip content={<CustomTooltip />} />
-              <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "16px", color: "#222222" }} />
+              <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "16px" }} formatter={(value: string) => <span style={{ color: "#222222" }}>{value}</span>} />
               <Bar
                 dataKey="Georgia"
                 fill={COUNTRY_COLORS.Georgia}

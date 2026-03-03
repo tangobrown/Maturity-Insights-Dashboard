@@ -274,7 +274,8 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                 />
                 <Tooltip content={<CustomRadarTooltip />} />
                 <Legend
-                  wrapperStyle={{ fontSize: "12px", color: "#222222" }}
+                  wrapperStyle={{ fontSize: "12px" }}
+                  formatter={(value: string) => <span style={{ color: "#222222" }}>{value}</span>}
                 />
               </RadarChart>
             </ResponsiveContainer>
@@ -307,7 +308,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                   tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
                 />
                 <Tooltip content={<CustomBarTooltip />} />
-                <Legend wrapperStyle={{ fontSize: "12px", color: "#222222" }} />
+                <Legend wrapperStyle={{ fontSize: "12px" }} formatter={(value: string) => <span style={{ color: "#222222" }}>{value}</span>} />
                 <Bar
                   dataKey="Advanced"
                   stackId="a"
@@ -365,7 +366,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                 tick={{ fontSize: 13, fill: "hsl(var(--muted-foreground))", width: 360 }}
               />
               <Tooltip content={<CustomBarTooltip />} />
-              <Legend wrapperStyle={{ fontSize: "12px", color: "#222222" }} />
+              <Legend wrapperStyle={{ fontSize: "12px" }} formatter={(value: string) => <span style={{ color: "#222222" }}>{value}</span>} />
               <Bar
                 dataKey="Georgia"
                 fill={COUNTRY_COLORS.Georgia}
