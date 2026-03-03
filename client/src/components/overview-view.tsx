@@ -229,7 +229,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card data-testid="card-radar-chart">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+            <CardTitle className="flex items-center gap-2 text-lg font-semibold">
               <TrendingUp className="h-4 w-4" style={{ color: "#4345AA" }} />
               Maturity Comparison by Pillar
             </CardTitle>
@@ -283,7 +283,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
 
         <Card data-testid="card-distribution-chart">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+            <CardTitle className="flex items-center gap-2 text-lg font-semibold">
               <BarChart3 className="h-4 w-4" style={{ color: "#4345AA" }} />
               Maturity Level Distribution
             </CardTitle>
@@ -330,7 +330,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
 
       <Card data-testid="card-pillar-comparison">
         <CardHeader>
-          <CardTitle className="text-base">
+          <CardTitle className="text-lg font-semibold">
             Pillar-by-Pillar Comparison
           </CardTitle>
         </CardHeader>
@@ -391,7 +391,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
 
       <Card data-testid="card-overview-table">
         <CardHeader>
-          <CardTitle className="text-base">Summary Table</CardTitle>
+          <CardTitle className="text-lg font-semibold">Summary Table</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">

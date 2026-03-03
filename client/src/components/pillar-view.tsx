@@ -252,7 +252,7 @@ export function PillarView({ pillar }: PillarViewProps) {
 
       <Card data-testid="card-pillar-bar-chart">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+          <CardTitle className="flex items-center gap-2 text-lg font-semibold">
             <BarChart3 className="h-4 w-4" style={{ color: "#4345AA" }} />
             Maturity Levels by Indicator
           </CardTitle>
@@ -315,7 +315,7 @@ export function PillarView({ pillar }: PillarViewProps) {
 
       <Card data-testid="card-pillar-heatmap">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+          <CardTitle className="flex items-center gap-2 text-lg font-semibold">
             <TableIcon className="h-4 w-4" style={{ color: "#4345AA" }} />
             Maturity Heatmap
           </CardTitle>
@@ -376,7 +376,7 @@ export function PillarView({ pillar }: PillarViewProps) {
 
       <Card data-testid="card-pillar-detail-table">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+          <CardTitle className="flex items-center gap-2 text-lg font-semibold">
             <FileText className="h-4 w-4" style={{ color: "#4345AA" }} />
             Detailed Indicator Table
           </CardTitle>
