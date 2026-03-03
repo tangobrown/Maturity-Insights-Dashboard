@@ -66,11 +66,18 @@ function getMaturityScore(maturityText: string): number {
   return maturityNumericMap[normalized] || 0;
 }
 
+function normalizeMaturityLabel(maturity: string): string {
+  const trimmed = maturity.trim();
+  if (trimmed === "Intermediate") return "Emerging";
+  return trimmed;
+}
+
 function buildCountryMaturity(results: string, maturity: string, scoreStr: string): CountryMaturity {
   const score = parseInt(scoreStr, 10);
+  const normalizedMaturity = normalizeMaturityLabel(maturity || "N/A");
   return {
     results: results || "",
-    maturity: maturity || "N/A",
+    maturity: normalizedMaturity,
     score: isNaN(score) ? getMaturityScore(maturity) : score,
   };
 }
