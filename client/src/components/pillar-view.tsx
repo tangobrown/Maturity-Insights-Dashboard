@@ -27,9 +27,9 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { MaturityBadge } from "./maturity-badge";
-import { COUNTRY_COLORS, MATURITY_NUMERIC, MATURITY_COLORS } from "@/lib/constants";
+import { COUNTRY_COLORS, MATURITY_NUMERIC } from "@/lib/constants";
 import type { Pillar, Indicator } from "@shared/schema";
-import { Info, BarChart3, TableIcon, FileText } from "lucide-react";
+import { Info, BarChart3, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
@@ -164,23 +164,6 @@ function IndicatorDetailDialog({ indicator }: { indicator: Indicator }) {
   );
 }
 
-function HeatmapCell({ maturity }: { maturity: string }) {
-  const color = MATURITY_COLORS[maturity] || MATURITY_COLORS["N/A"];
-  const numericValue = MATURITY_NUMERIC[maturity] || 0;
-
-  return (
-    <div
-      className="w-full h-8 rounded-sm flex items-center justify-center text-xs font-bold"
-      style={{
-        backgroundColor: `${color}20`,
-        color: color,
-        border: `1px solid ${color}40`,
-      }}
-    >
-      {numericValue}
-    </div>
-  );
-}
 
 export function PillarView({ pillar }: PillarViewProps) {
   const barData = pillar.indicators.map((ind) => ({
@@ -311,67 +294,6 @@ export function PillarView({ pillar }: PillarViewProps) {
               />
             </BarChart>
           </ResponsiveContainer>
-        </CardContent>
-      </Card>
-
-      <Card data-testid="card-pillar-heatmap">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg font-semibold">
-            <TableIcon className="h-4 w-4" style={{ color: "#4345AA" }} />
-            Maturity Heatmap
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead>
-                <tr>
-                  <th className="text-left py-2 px-2 text-muted-foreground font-medium text-sm">
-                    Indicator
-                  </th>
-                  <th className="text-center py-2 px-2 text-muted-foreground font-medium text-sm w-24">
-                    Georgia
-                  </th>
-                  <th className="text-center py-2 px-2 text-muted-foreground font-medium text-sm w-24">
-                    Kosovo
-                  </th>
-                  <th className="text-center py-2 px-2 text-muted-foreground font-medium text-sm w-24">
-                    Serbia
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {pillar.indicators.map((ind) => (
-                  <tr key={ind.indicatorNumber} className="border-t border-border/50">
-                    <td className="py-2 px-2 text-sm">
-                      {ind.indicatorName}
-                    </td>
-                    <td className="py-1 px-2">
-                      <HeatmapCell maturity={ind.countries.georgia.maturity} />
-                    </td>
-                    <td className="py-1 px-2">
-                      <HeatmapCell maturity={ind.countries.kosovo.maturity} />
-                    </td>
-                    <td className="py-1 px-2">
-                      <HeatmapCell maturity={ind.countries.serbia.maturity} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div className="flex items-center gap-4 mt-4 pt-3 border-t border-border/50">
-            <span className="text-xs text-muted-foreground">Legend:</span>
-            {["Incipient", "Nascent", "Emerging", "Advanced"].map((level) => (
-              <div key={level} className="flex items-center gap-1.5">
-                <div
-                  className="w-3 h-3 rounded-sm"
-                  style={{ backgroundColor: MATURITY_COLORS[level] }}
-                />
-                <span className="text-xs" style={{ color: "#222222" }}>{level}</span>
-              </div>
-            ))}
-          </div>
         </CardContent>
       </Card>
 
