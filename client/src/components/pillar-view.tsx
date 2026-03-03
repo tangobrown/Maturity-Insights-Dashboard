@@ -218,7 +218,7 @@ export function PillarView({ pillar }: PillarViewProps) {
             onClick={() => setScoreMode("average")}
             data-testid="toggle-pillar-global-average"
           >
-            Average
+            Averages
           </button>
           <button
             className="px-4 py-2 text-sm font-medium transition-colors"
@@ -229,7 +229,7 @@ export function PillarView({ pillar }: PillarViewProps) {
             onClick={() => setScoreMode("total")}
             data-testid="toggle-pillar-global-total"
           >
-            Total
+            Totals
           </button>
         </div>
       </div>

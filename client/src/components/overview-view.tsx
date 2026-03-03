@@ -370,7 +370,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
             onClick={() => setScoreMode("average")}
             data-testid="toggle-global-average"
           >
-            Average
+            Averages
           </button>
           <button
             className="px-4 py-2 text-sm font-medium transition-colors"
@@ -381,7 +381,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
             onClick={() => setScoreMode("total")}
             data-testid="toggle-global-total"
           >
-            Total
+            Totals
           </button>
         </div>
       </div>
