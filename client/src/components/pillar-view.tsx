@@ -233,12 +233,7 @@ export function PillarView({ pillar }: PillarViewProps) {
               <div className="flex items-baseline gap-2">
                 <span
                   className="text-3xl font-bold"
-                  style={{
-                    color:
-                      COUNTRY_COLORS[
-                        c.label as keyof typeof COUNTRY_COLORS
-                      ],
-                  }}
+                  style={{ color: "#1C2027" }}
                 >
                   {countryAvg[c.key].toFixed(2)}
                 </span>
