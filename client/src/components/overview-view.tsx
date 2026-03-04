@@ -535,60 +535,6 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
         </Card>
       </div>
 
-      <Card data-testid="card-percentage-score">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg font-semibold">
-            <BarChart3 className="h-4 w-4" style={{ color: "#4345AA" }} />
-            Maturity as % of Possible Score
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <ResponsiveContainer width="100%" height={380}>
-            <BarChart
-              data={countryCards.map((c) => {
-                const total = getOverallTotal(data, c.key);
-                const maxTotal = totalIndicators * 4;
-                const pct = maxTotal > 0 ? (total / maxTotal) * 100 : 0;
-                return {
-                  name: c.name,
-                  value: Math.round(pct * 10) / 10,
-                  fill: c.color,
-                };
-              })}
-            >
-              <CartesianGrid
-                strokeDasharray="3 3"
-                stroke="hsl(var(--border))"
-                vertical={false}
-              />
-              <XAxis
-                dataKey="name"
-                tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
-              />
-              <YAxis
-                domain={[0, 100]}
-                tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
-                tickFormatter={(v: number) => `${v}%`}
-              />
-              <Tooltip
-                formatter={(value: number) => [`${value}%`, "Score"]}
-                contentStyle={{
-                  backgroundColor: "white",
-                  border: "1px solid #CED3DF",
-                  borderRadius: "8px",
-                  fontSize: "13px",
-                }}
-              />
-              <Bar dataKey="value" radius={[4, 4, 0, 0]} barSize={60}>
-                {countryCards.map((c) => (
-                  <Cell key={c.name} fill={c.color} />
-                ))}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
-        </CardContent>
-      </Card>
-
       <Card data-testid="card-pillar-comparison">
         <CardHeader>
           <CardTitle className="text-lg font-semibold">
@@ -810,6 +756,60 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
               </TableBody>
             </Table>
           </div>
+        </CardContent>
+      </Card>
+
+      <Card data-testid="card-percentage-score">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg font-semibold">
+            <BarChart3 className="h-4 w-4" style={{ color: "#4345AA" }} />
+            Maturity as % of Possible Score
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ResponsiveContainer width="100%" height={380}>
+            <BarChart
+              data={countryCards.map((c) => {
+                const total = getOverallTotal(data, c.key);
+                const maxTotal = totalIndicators * 4;
+                const pct = maxTotal > 0 ? (total / maxTotal) * 100 : 0;
+                return {
+                  name: c.name,
+                  value: Math.round(pct * 10) / 10,
+                  fill: c.color,
+                };
+              })}
+            >
+              <CartesianGrid
+                strokeDasharray="3 3"
+                stroke="hsl(var(--border))"
+                vertical={false}
+              />
+              <XAxis
+                dataKey="name"
+                tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
+              />
+              <YAxis
+                domain={[0, 100]}
+                tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
+                tickFormatter={(v: number) => `${v}%`}
+              />
+              <Tooltip
+                formatter={(value: number) => [`${value}%`, "Score"]}
+                contentStyle={{
+                  backgroundColor: "white",
+                  border: "1px solid #CED3DF",
+                  borderRadius: "8px",
+                  fontSize: "13px",
+                }}
+              />
+              <Bar dataKey="value" radius={[4, 4, 0, 0]} barSize={60}>
+                {countryCards.map((c) => (
+                  <Cell key={c.name} fill={c.color} />
+                ))}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
         </CardContent>
       </Card>
     </div>
