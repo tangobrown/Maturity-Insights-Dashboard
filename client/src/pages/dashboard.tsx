@@ -87,7 +87,10 @@ export default function Dashboard() {
             <div className="flex items-center gap-3">
               <Select
                 value={selectedPillar}
-                onValueChange={setSelectedPillar}
+                onValueChange={(value) => {
+                  setSelectedPillar(value);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
               >
                 <SelectTrigger
                   className="w-[280px] bg-white/10 border-white/20 text-white"
