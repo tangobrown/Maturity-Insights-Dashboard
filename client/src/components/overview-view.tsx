@@ -510,6 +510,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                 />
                 <YAxis
                   domain={scoreMode === "average" ? [0, 4] : [0, totalIndicators * 4]}
+                  ticks={scoreMode === "average" ? [0, 1, 2, 3, 4] : [0, 45, 90, 135, totalIndicators * 4]}
                   tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
                 />
                 <Tooltip
