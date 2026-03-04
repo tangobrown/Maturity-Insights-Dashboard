@@ -30,12 +30,17 @@ export default function Login({ onAuthenticated }: LoginProps) {
     >
       <div className="w-full max-w-sm px-6">
         <div className="flex flex-col items-center gap-8">
-          <img
-            src={logoSrc}
-            alt="PIM-PAM Logo"
-            className="h-12 object-contain"
-            data-testid="img-login-logo"
-          />
+          <div className="flex items-center gap-3">
+            <img
+              src={logoSrc}
+              alt="PIM-PAM Logo"
+              className="h-12 object-contain"
+              data-testid="img-login-logo"
+            />
+            <span className="text-sm font-semibold" style={{ color: "#ffffff" }}>
+              Public Asset Governance — Functional Analysis Dashboard
+            </span>
+          </div>
           <form onSubmit={handleSubmit} className="w-full space-y-4">
             <div className="relative">
               <Lock
@@ -52,9 +57,9 @@ export default function Login({ onAuthenticated }: LoginProps) {
                 }}
                 className="pl-10 h-12 text-sm"
                 style={{
-                  backgroundColor: "#2a2f38",
-                  borderColor: error ? "#d73a3a" : "#4345AA",
-                  color: "#ffffff",
+                  backgroundColor: "#ffffff",
+                  borderColor: error ? "#d73a3a" : "#CED3DF",
+                  color: "#1C2027",
                 }}
                 data-testid="input-password"
                 autoFocus
