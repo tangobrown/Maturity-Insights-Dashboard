@@ -38,11 +38,11 @@ export default function Login({ onAuthenticated }: LoginProps) {
               data-testid="img-login-logo"
             />
             <div className="flex flex-col">
-              <span className="text-base font-semibold" style={{ color: "#ffffff" }}>
+              <span className="text-lg font-semibold" style={{ color: "#ffffff" }}>
                 Public Asset Governance
               </span>
               <span className="text-sm" style={{ color: "#9ca3af" }}>
-                Functional Analysis Dashboard
+                Functional Analysis
               </span>
             </div>
           </div>

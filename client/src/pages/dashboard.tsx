@@ -75,11 +75,11 @@ export default function Dashboard() {
                 data-testid="img-logo"
               />
               <div>
-                <h1 className="text-base font-bold tracking-tight text-white">
+                <h1 className="text-lg font-bold tracking-tight text-white">
                   Public Asset Governance
                 </h1>
                 <p className="text-xs text-gray-400 hidden sm:block">
-                  Maturity Level Dashboard
+                  Functional Analysis
                 </p>
               </div>
             </div>
