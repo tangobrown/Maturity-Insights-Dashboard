@@ -74,11 +74,11 @@ export default function Dashboard() {
                 className="h-10 w-auto"
                 data-testid="img-logo"
               />
-              <div>
+              <div className="leading-tight">
                 <h1 className="text-lg font-bold tracking-tight text-white">
                   Public Asset Governance
                 </h1>
-                <p className="text-xs text-gray-400 hidden sm:block">
+                <p className="text-xs text-gray-400 hidden sm:block -mt-0.5">
                   Functional Analysis
                 </p>
               </div>

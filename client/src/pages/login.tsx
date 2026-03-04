@@ -37,11 +37,11 @@ export default function Login({ onAuthenticated }: LoginProps) {
               className="h-12 object-contain"
               data-testid="img-login-logo"
             />
-            <div className="flex flex-col">
+            <div className="flex flex-col leading-tight">
               <span className="text-lg font-semibold" style={{ color: "#ffffff" }}>
                 Public Asset Governance
               </span>
-              <span className="text-sm" style={{ color: "#9ca3af" }}>
+              <span className="text-sm -mt-0.5" style={{ color: "#9ca3af" }}>
                 Functional Analysis
               </span>
             </div>
