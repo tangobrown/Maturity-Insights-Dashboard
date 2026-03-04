@@ -37,9 +37,14 @@ export default function Login({ onAuthenticated }: LoginProps) {
               className="h-12 object-contain"
               data-testid="img-login-logo"
             />
-            <span className="text-sm font-semibold" style={{ color: "#ffffff" }}>
-              Public Asset Governance — Functional Analysis Dashboard
-            </span>
+            <div className="flex flex-col">
+              <span className="text-base font-semibold" style={{ color: "#ffffff" }}>
+                Public Asset Governance
+              </span>
+              <span className="text-sm" style={{ color: "#9ca3af" }}>
+                Functional Analysis Dashboard
+              </span>
+            </div>
           </div>
           <form onSubmit={handleSubmit} className="w-full space-y-4">
             <div className="relative">
