@@ -296,13 +296,22 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
   const [scoreMode, setScoreMode] = useState<"average" | "total">("average");
   const summaries = computePillarSummaries(data);
 
-  const radarData = summaries.map((s) => ({
-    pillar: s.pillarName.length > 20 ? s.pillarName.substring(0, 18) + "..." : s.pillarName,
-    fullName: s.pillarName,
-    Georgia: s.georgia,
-    Kosovo: s.kosovo,
-    Serbia: s.serbia,
-  }));
+  const radarData = summaries.map((s) => {
+    const pillarData = data.pillars.find(p => p.number === s.pillarNumber);
+    const gTotal = pillarData ? pillarData.indicators.reduce((sum, ind) => sum + (MATURITY_NUMERIC[ind.countries.georgia.maturity] || 0), 0) : 0;
+    const kTotal = pillarData ? pillarData.indicators.reduce((sum, ind) => sum + (MATURITY_NUMERIC[ind.countries.kosovo.maturity] || 0), 0) : 0;
+    const sTotal = pillarData ? pillarData.indicators.reduce((sum, ind) => sum + (MATURITY_NUMERIC[ind.countries.serbia.maturity] || 0), 0) : 0;
+    return {
+      pillar: s.pillarName.length > 20 ? s.pillarName.substring(0, 18) + "..." : s.pillarName,
+      fullName: s.pillarName,
+      Georgia: scoreMode === "average" ? s.georgia : gTotal,
+      Kosovo: scoreMode === "average" ? s.kosovo : kTotal,
+      Serbia: scoreMode === "average" ? s.serbia : sTotal,
+    };
+  });
+
+  const maxPillarIndicators = Math.max(...data.pillars.map(p => p.indicators.length));
+  const radarMax = scoreMode === "average" ? 4 : maxPillarIndicators * 4;
 
   const georgiaOverall = getOverallAverage(summaries, "georgia");
   const kosovoOverall = getOverallAverage(summaries, "kosovo");
@@ -445,7 +454,7 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
                 />
                 <PolarRadiusAxis
                   angle={90}
-                  domain={[0, 4]}
+                  domain={[0, radarMax]}
                   tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
                   tickCount={5}
                 />
