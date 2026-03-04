@@ -822,6 +822,76 @@ export function OverviewView({ data, onPillarSelect }: OverviewViewProps) {
           </ResponsiveContainer>
         </CardContent>
       </Card>
+
+      <Card data-testid="card-distance-frontier">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg font-semibold">
+            <TrendingUp className="h-4 w-4" style={{ color: "#4345AA" }} />
+            Distance to Frontier
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ResponsiveContainer width="100%" height={200}>
+            <BarChart
+              layout="vertical"
+              data={countryCards.map((c) => {
+                const total = getOverallTotal(data, c.key);
+                const maxTotal = totalIndicators * 4;
+                return {
+                  name: c.name,
+                  achieved: scoreMode === "average" ? c.score : total,
+                  gap: scoreMode === "average" ? (4 - c.score) : (maxTotal - total),
+                  color: c.color,
+                };
+              })}
+              barCategoryGap="30%"
+            >
+              <CartesianGrid
+                strokeDasharray="3 3"
+                stroke="hsl(var(--border))"
+                horizontal={false}
+              />
+              <XAxis
+                type="number"
+                domain={scoreMode === "average" ? [0, 4] : [0, totalIndicators * 4]}
+                tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
+              />
+              <YAxis
+                dataKey="name"
+                type="category"
+                width={70}
+                tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
+              />
+              <Tooltip
+                formatter={(value: number, name: string) => [
+                  scoreMode === "average" ? value.toFixed(2) : value,
+                  name === "achieved" ? "Achieved" : "Gap to Frontier",
+                ]}
+                contentStyle={{
+                  backgroundColor: "white",
+                  border: "1px solid #CED3DF",
+                  borderRadius: "8px",
+                  fontSize: "13px",
+                }}
+              />
+              <Legend
+                wrapperStyle={{ fontSize: "12px" }}
+                formatter={(value: string) => (
+                  <span style={{ color: "#222222" }}>
+                    {value === "achieved" ? "Achieved" : "Gap to Frontier"}
+                  </span>
+                )}
+              />
+              <Bar dataKey="achieved" stackId="a" radius={[0, 0, 0, 0]} barSize={20}>
+                {countryCards.map((c) => (
+                  <Cell key={c.name} fill={c.color} />
+                ))}
+              </Bar>
+              <Bar dataKey="gap" stackId="a" radius={[0, 4, 4, 0]} fill="#e2e5ec" barSize={20} />
+            </BarChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
     </div>
   );
 }
