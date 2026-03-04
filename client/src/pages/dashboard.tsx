@@ -161,7 +161,7 @@ export default function Dashboard() {
                               <p className="text-xs" style={{ color: "#1C2027" }}>No or minimal frameworks, policies, or practices are in place.</p>
                             </div>
                             <div className="flex flex-col items-center text-center gap-2">
-                              <div className="w-full rounded-lg py-3 px-2 flex items-center justify-center font-semibold text-sm" style={{ backgroundColor: "#f6cc5520", color: "#8a7020", border: "1px solid #f6cc5540" }}>
+                              <div className="w-full rounded-lg py-3 px-2 flex items-center justify-center font-semibold text-sm" style={{ backgroundColor: "#f16b2220", color: "#f16b22", border: "1px solid #f16b2240" }}>
                                 Nascent
                               </div>
                               <p className="text-xs" style={{ color: "#1C2027" }}>Basic frameworks exist but are incomplete or inconsistently applied.</p>
